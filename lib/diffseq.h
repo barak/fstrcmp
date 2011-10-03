@@ -209,7 +209,9 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
     for (c = 1; ; ++c)
     {
         OFFSET d;               /* Active diagonal. */
+#ifdef USE_HEURISTIC
         int big_snake = 0;
+#endif
 
         /* Extend the top-down search by an edit step in each diagonal. */
         if (fmin > dmin)
@@ -235,8 +237,10 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
                 x++, y++
             )
                 ;
+#ifdef USE_HEURISTIC
             if (x - x0 > SNAKE_LIMIT)
                 big_snake = 1;
+#endif
             fd[d] = x;
             if (odd && bmin <= d && d <= bmax && bd[d] <= x)
             {
@@ -272,8 +276,10 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
                 x--, y--
             )
                 ;
+#ifdef USE_HEURISTIC
             if (x0 - x > SNAKE_LIMIT)
                 big_snake = 1;
+#endif
             bd[d] = x;
             if (!odd && fmin <= d && d <= fmax && x <= fd[d])
             {

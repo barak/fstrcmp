@@ -1,3 +1,15 @@
+fstrcmp (0.3.D001-1.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Fix "FTBFS: ./lib/diffseq.h:461:38: error: 'bxbest' may be used
+    uninitialized in this function [-Werror=uninitialized]":
+    apply patch from Ubuntu / Colin Watson:
+    - Guard all references to big_snake in lib/diffseq.h with #ifdef
+      USE_HEURISTIC.
+    - Build with -Dlint (closes: #625080, LP: #749279).
+
+ -- gregor herrmann <gregoa@debian.org>  Mon, 03 Oct 2011 17:43:52 +0200
+
 fstrcmp (0.3.D001-1) unstable; urgency=low
 
   * This change set prepares fstrcmp for the next public release.
