@@ -1,6 +1,6 @@
 .\"
 .\" fstrcmp - fuzzy string compare library
-.\" Copyright (C) 2009 Peter Miller
+.\" Copyright (C) 2009, 2011 Peter Miller
 .\" Written by Peter Miller <pmiller@opensource.org.au>
 .\"
 .\" This program is free software; you can redistribute it and/or modify
@@ -20,22 +20,24 @@
 .TH \*(n) 1
 .SH NAME
 fstrcmp \- fuzzy comparison of strings
+.if require_index \{
 .XX "fstrcmp(1)" "fuzzy comparison of strings"
+.\}
 .SH SYNOPSIS
 .B \*(n)
 [ \fB\-p\fP ]
-.I first-string
-.I second-string
+.I first\[hy]string
+.I second\[hy]string
 .sp 0.3
 .B \*(n)
 \fB\-w\fP
-.I first-string
-.I second-string
+.I first\[hy]string
+.I second\[hy]string
 .sp 0.3
 .B \*(n)
 \fB\-a\fP
-.I first-file
-.I second-file
+.I first\[hy]file
+.I second\[hy]file
 .sp 0.3
 .B \*(n)
 .B \-s
@@ -48,7 +50,7 @@ fstrcmp \- fuzzy comparison of strings
 The \*(n) command is used to
 make fuzzy comparisons between strings.
 The \[lq]edit distance\[rq] between the strings is printed, with 0.0
-meaning the strings are utterly un-alike, and 1.0 meaning the strings
+meaning the strings are utterly un\[hy]alike, and 1.0 meaning the strings
 are identical.
 .PP
 You may need to quote the string to insulate them from the shell.
@@ -57,7 +59,7 @@ The \*(n) command understands the following options:
 .TP 8n
 \fB\-a\fP
 .TP 8n
-\fB\-\-files-as-bytes\fP
+\fB\-\-files\-as\-bytes\fP
 This option is used to compare two files as arrays of bytes.
 See \f[I]fmemcmp\fP(3) for more information.
 .TP 8n
@@ -89,14 +91,14 @@ and then exit.
 .TP 8n
 \fB\-w\fP
 .TP 8n
-\fB\-\-wide-pair\fP
-This option is used to compare two multi-byte character strings.
+\fB\-\-wide\-pair\fP
+This option is used to compare two multi\[hy]byte character strings.
 See \f[I]fstrcoll\fP(3) for more information.
 .SH EXIT STATUS
 The \*(n) command exits with status 1 on any error.
 The \*(n) command only exits with status 0 if there are no errors.
 .SH EXAMPLE
-The \fI\*(n) --select\fP option may be used in a shell script to
+The \fI\*(n) \-\-select\fP option may be used in a shell script to
 improve error messages.
 .RS
 .nf
@@ -114,7 +116,7 @@ restart)
     ;;
 *)
     echo "$0: action \e"$action\e" unknown" 1>&2
-    guess=`fstrcmp --select "$action" stop start restart`
+    guess=`fstrcmp \-\-select "$action" stop start restart`
     if [ "$guess" ]
     then
         echo "$0: did you mean \e"$guess\e" instead?" 1>&2
@@ -133,7 +135,7 @@ in the face of simple finger problems on the command line.
 fuzzy comparison of strings
 .TP 8n
 \f[I]fstrcoll\fP(3)
-fuzzy comparison of two multi-byte character strings
+fuzzy comparison of two multi\[hy]byte character strings
 .TP 8n
 \f[I]fstrcmpi\fP(3)
 fuzzy comparison of strings, integer variation

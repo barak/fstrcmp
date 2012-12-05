@@ -1,7 +1,6 @@
-usr/lib/libfstrcmp.a
-usr/lib/libfstrcmp.la
-usr/lib/libfstrcmp.so
 usr/include/fstrcmp.h
+usr/lib/libfstrcmp.a
+usr/lib/libfstrcmp.so
 usr/lib/pkgconfig/fstrcmp.pc
 usr/share/man/man3/fmemcmp.3
 usr/share/man/man3/fmemcmpi.3

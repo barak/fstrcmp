@@ -1,6 +1,6 @@
 #
 # fstrcmp - fuzzy string compare library
-# Copyright (C) 2009 Peter Miller
+# Copyright (C) 2009, 2011, 2012 Peter Miller
 # Written by Peter Miller <pmiller@opensource.org.au>
 #
 # This program is free software; you can redistribute it and/or modify
@@ -25,7 +25,7 @@ project_specific =
     },
     {
         name = "aemakegen:version-info";
-        value = "2:0:2";
+        value = "5:0:5";
     },
     {
         name = "aemakegen:debian:copyright";
@@ -48,6 +48,22 @@ project_specific =
         value = "devel";
     },
     {
+        name = "aemakegen:debian:breaks:fstrcmp";
+        value = "libfstrcmp-dev (<< 0.5)";
+    },
+    {
+        name = "aemakegen:debian:replaces:fstrcmp";
+        value = "libfstrcmp-dev (<< 0.5)";
+    },
+    {
+        name = "aemakegen:debian:breaks:libfstrcmp-dev";
+        value = "fstrcmp (<< 0.5)";
+    },
+    {
+        name = "aemakegen:debian:replaces:libfstrcmp-dev";
+        value = "fstrcmp (<< 0.5)";
+    },
+    {
         name = "aemakegen:debian:description:fstrcmp";
         value = "fuzzy comparison of strings";
     },
@@ -62,13 +78,17 @@ project_specific =
         value = "library of fuzzy string comparison functions";
     },
     {
-        name = "aemakegen:debian:extended-description:libfstrcmp";
+        name = "aemakegen:debian:extended-description:libfstrcmp-dev";
         value =
             "This package provides a library which may be used to make a "
             "variety fuzzy comparisons, on strings and arrays of bytes, "
             "including wide character strings and multi-byte character "
             "strings."
             ;
+    },
+    {
+        name = "aemakegen:libtool";
+        value = "true";
     },
     {
         name = "aemakegen:debian:build-depends";

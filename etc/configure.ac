@@ -1,6 +1,6 @@
 dnl!
 dnl! fstrcmp - fuzzy string compare library
-dnl! Copyright (C) 2009 Peter Miller
+dnl! Copyright (C) 2009, 2012 Peter Miller
 dnl! Written by Peter Miller <pmiller@opensource.org.au>
 dnl!
 dnl! This program is free software; you can redistribute it and/or
@@ -23,6 +23,7 @@ AC_CANONICAL_HOST
 AC_GNU_SOURCE
 AC_PROG_INSTALL
 AC_PROG_RANLIB
+AC_CHECK_PROGS(AR, ar)
 
 AC_USE_SYSTEM_EXTENSIONS
 AC_C_CONST
@@ -202,27 +203,6 @@ eval "datadir=$datadir"
 eval "libdir=$libdir"
 eval "mandir=$mandir"
 eval "sharedstatedir=$sharedstatedir"
-case "$datadir" in
-*/fstrcmp/* | */fstrcmp )
-        ;;
-*)
-        datadir="${datadir}/fstrcmp"
-        ;;
-esac
-case "$datarootdir" in
-*/fstrcmp/* | */fstrcmp )
-        ;;
-*)
-        datarootdir="${datarootdir}/fstrcmp"
-        ;;
-esac
-case "$sharedstatedir" in
-*/fstrcmp/* | */fstrcmp )
-        ;;
-*)
-        sharedstatedir="${sharedstatedir}/fstrcmp"
-        ;;
-esac
 eval "sysconfdir=$sysconfdir"
 
 dnl
@@ -305,7 +285,7 @@ AC_SUBST(PROGRAM_SUFFIX)
 AH_TOP(
 [/*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller
+ * Copyright (C) 2009, 2012 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

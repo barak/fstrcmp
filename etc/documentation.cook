@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller
+ * Copyright (C) 2009, 2011 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -144,3 +144,14 @@ LICENSE: man/man1/fstrcmp_license.1
         [resolve man/man1/fstrcmp_license.1]
         > [target];
 }
+
+etc/%.txt: etc/%.roff: etc/version.so
+{
+    sh [resolve etc/groff.sh] -Tascii -t -P-bcu
+        [addprefix "-I" [search_list]]
+        [resolve etc/%.roff]
+    | cat -s
+        > [target];
+}
+
+all += etc/freshmeat.txt;

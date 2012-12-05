@@ -1,20 +1,98 @@
-fstrcmp (0.3.D001-1.1) unstable; urgency=low
+fstrcmp (0.6.D001-1) unstable; urgency=low
 
-  * Non-maintainer upload.
-  * Fix "FTBFS: ./lib/diffseq.h:461:38: error: 'bxbest' may be used
-    uninitialized in this function [-Werror=uninitialized]":
-    apply patch from Ubuntu / Colin Watson:
-    - Guard all references to big_snake in lib/diffseq.h with #ifdef
-      USE_HEURISTIC.
-    - Build with -Dlint (closes: #625080, LP: #749279).
+  * This change set prepares the fstrcmp project for the next public release.
+  * 0.5.D004: Closes: #694939
+  * This is a summary, see earlier changelog entries for details of individual
+    bug fixes.
 
- -- gregor herrmann <gregoa@debian.org>  Mon, 03 Oct 2011 17:43:52 +0200
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 05 Dec 2012 17:47:33 +1100
+
+fstrcmp (0.5.D004-1) unstable; urgency=low
+
+  * This change set fixes a broblem with the Debian "Breaks" control fields,
+    this affects upgrades from squeeze->wheezy
+  * Closes: #694939
+  * My thanks to Andreas Beckmann <debian@abeckmann.de> for reporting this
+    problem, and supplying the fix.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Tue, 04 Dec 2012 14:29:48 +1100
+
+fstrcmp (0.5.D003-1) unstable; urgency=low
+
+  * This change set fixes some more Lintian warning, and improves the tarball to
+    have a complete set of debian/ files.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 28 Nov 2012 10:39:59 +1100
+
+fstrcmp (0.5.D002-1) unstable; urgency=low
+
+  * This change set fixes a couple more Lintian warnings.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Tue, 27 Nov 2012 11:01:39 +1100
+
+fstrcmp (0.5.D001-1) unstable; urgency=low
+
+  * This change set prepares the fstrcmp project for the next public release.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 25 Nov 2012 22:04:26 +1100
+
+fstrcmp (0.4.D003-1) unstable; urgency=low
+
+  * This change set fixes a Debian packagein error, the affects upgrades from
+    squeeze->wheezy.
+  * Closes: #694286
+  * fstrcmp: missing Breaks+Replaces: libfstrcmp-dev (<< 0.4)
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 25 Nov 2012 21:47:10 +1100
+
+fstrcmp (0.4.D002-1) unstable; urgency=low
+
+  * This change set adds ~pm~ to the ppa version numbers, so can see source when
+    installed.	It also fixes a bunch of other problems with the debian pachage.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Tue, 13 Nov 2012 22:30:03 +1100
+
+fstrcmp (0.4.D001-1) unstable; urgency=low
+
+  * This change set prepares the fstrcmp project for the next public release.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Thu, 06 Oct 2011 10:39:17 +1100
+
+fstrcmp (0.3.D005-1) unstable; urgency=low
+
+  * This change set ensures that versions are sorted as version numbefs, not
+    simplke text, when writing entries.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Thu, 06 Oct 2011 10:21:29 +1100
+
+fstrcmp (0.3.D004-1) unstable; urgency=low
+
+  * This change set removes the XX macro warnings issued by lintian(1), and
+    several other warnings besides.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 15 May 2011 21:45:22 +1000
+
+fstrcmp (0.3.D003-1) unstable; urgency=low
+
+  * This change set fixes several warnings issued for recent gcc versions, as
+    they have better flow analysis for variables.
+  * Debian Bug#625080
+  * Debian Bug#625331
+  * My thanks to the Debian build farm for finding these problems.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 15 May 2011 20:55:46 +1000
+
+fstrcmp (0.3.D002-1) unstable; urgency=low
+
+  * This change set rebuilds the project for linux-x86_64 architecture.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sat, 05 Dec 2009 19:29:34 +1100
 
 fstrcmp (0.3.D001-1) unstable; urgency=low
 
   * This change set prepares fstrcmp for the next public release.
 
- -- Peter Miller <pmiller@opensource.org.au>  Tue, 14 Jul 2009 06:08:55 +1000
+ -- Peter Miller <pmiller@opensource.org.au>  Tue, 14 Jul 2009 06:09:44 +1000
 
 fstrcmp (0.2.D002-1) unstable; urgency=low
 

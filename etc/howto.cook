@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller
+ * Copyright (C) 2009, 2012 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -444,7 +444,7 @@ web-site/[project_minus].ae: [source_files]
  * see etc/autoconf.cook for how the scripts are cooked
  */
 
-scripts = [fromto script/%.in % [match_mask script/%.in [source_files]]];
+scripts = [fromto script/%.sh.in % [match_mask script/%.sh.in [source_files]]];
 
 all += [addprefix bin/ [scripts]];
 

@@ -8,28 +8,27 @@
 #    W W W  A   A  R  R   N   N    I   N   N   I   N   N  G   G
 #     W W   A   A  R   R  N   N   III  N   N  III  N   N   GGG
 #
-# Warning: DO NOT send patches which fix this file.
-# IT IS NOT the original source file.  This file is
-# GENERATED.  If you find a bug in this file, please
-# send me a patch for the the problem source file.
+# Warning: DO NOT send patches which fix this file. IT IS NOT the original
+# source file. This file is GENERATED from the Aegis repository file manifest.
+# If you find a bug in this file, it could well be an Aegis bug.
 #
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#
+
 #
 # @configure_input@
 #
 # The configure script generates 2 files:
-#	1. This Makefile
-#	2. lib/config.h
-# If you change this Makefile, you may also need to
-# change these files.  To see what is configured by the
-# configure script, search for @ in the Makefile.in
+# 1. This Makefile
+# 2. lib/config.h
+# If you change this Makefile, you may also need to change these files. To see
+# what is configured by the configure script, search for @ in the Makefile.in
 # file.
 #
-# If you wish to reconfigure the installation
-# directories it is RECOMMENDED that you re-run the
-# configure script.
+# If you wish to reconfigure the installations directories it is RECOMMENDED
+# that you re-run the configure script.
 #
-# Use ``./configure --help'' for a list of options.
+# Use "./configure --help" for a list of options.
 #
 
 #
@@ -44,20 +43,20 @@ VPATH = @srcdir@
 INSTALL = @INSTALL@
 INSTALL_PROGRAM = @INSTALL_PROGRAM@
 INSTALL_DATA = @INSTALL_DATA@
-INSTALL_SCRIPT = @INSTALL_SCRIPT@
+INSTALL_DIR = @INSTALL@ -m 0755 -d
 
 #
-# the name of the compiler to use
+# The name of the C compiler to use.
 #
 CC = @CC@
 
 #
-# The compiler flags to use
+# The C compiler flags to use.
 #
 CFLAGS = @CFLAGS@
 
 #
-# The preprocessor flags to use
+# The C preprocessor flags to use.
 #
 CPPFLAGS = @CPPFLAGS@
 
@@ -73,45 +72,43 @@ prefix = @prefix@
 exec_prefix = @exec_prefix@
 
 #
-# where to put the executables
+# Where to put the executables.
 #
-# On a network, this would only be shared between machines
-# of identical cpu-hw-os flavour.  It can be read-only.
+# On a network, this would only be shared between machines of identical
+# cpu-hw-os flavour. It can be read-only.
 #
 # The $(DESTDIR) is for packaging.
 #
 bindir = $(DESTDIR)@bindir@
 
 #
-# where to put the manuals
+# Where to put the manuals.
 #
-# On a network, this would be shared between all machines
-# on the network.  It can be read-only.
+# On a network, this would be shared between all machines on the network. It can
+# be read-only.
 #
 # The $(DESTDIR) is for packaging.
 #
 mandir = $(DESTDIR)@mandir@
 
 # define this to silence ./configure warning
-DATAROOTDIR = $(DESTDIR)@datarootdir@
+datarootdir = $(DESTDIR)@datarootdir@
 
 #
-# where to put the supplementary package executables
+# Where to put the supplementary package executables.
 #
-# On a network, this would be shared between all
-# machines of identical architecture.  It can be
-# read-only.
+# On a network, this would be shared between all machines of identical
+# architecture. It can be read-only.
 #
 # The $(DESTDIR) is for packaging.
 #
-LIBDIR = $(DESTDIR)@libdir@
+libdir = $(DESTDIR)@libdir@
 
 #
-# where to put the include files for the library
+# Where to put the include files for the library.
 #
-# On a network, this would be shared between all
-# machines of identical architecture.  It can be
-# read-only.
+# On a network, this would be shared between all machines of identical
+# architecture. It can be read-only.
 #
 # The $(DESTDIR) is for packaging.
 #
@@ -138,18 +135,18 @@ SH = @SH@
 EXEEXT = @EXEEXT@
 
 #
-# Set GROFF to the name of the roff command on your
-# system, usually "groff" or "troff" or "nroff"
+# Set GROFF to the name of the roff command on your system, usually "groff" or
+# "troff" or "nroff".
 #
 GROFF = @GROFF@
 
 #
-# Set SOELIM to the name of the roff proprocessor command
-# on your system, usually "soelim" or "gsoelim"
+# Set SOELIM to the name of the roff proprocessor command on your system,
+# usually "soelim" or "gsoelim".
 #
 SOELIM = @SOELIM@
 
-# -------------------------------------------------------------
+# ---------------------------------------------------------
 # You should not need to change anything below this line.
 
 #
@@ -157,239 +154,450 @@ SOELIM = @SOELIM@
 #
 the-default-target: all
 
-etc/building.ps: etc/building.man etc/version.so man/man1/z_copyright.so
-	$(GROFF) -s -I. -t -man etc/building.man > $@
+etc/building.pdf: etc/building.man man/man1/z_copyright.so
+	$(GROFF) -Tps -s -I. -t -man etc/building.man > etc/building.ps
+	ps2pdf etc/building.ps $@
+	rm etc/building.ps
 
-etc/readme.ps: etc/readme.man etc/new.0.1.so etc/new.0.2.so etc/new.0.3.so etc/new.so etc/version.so man/man1/z_copyright.so
-	$(GROFF) -s -I. -t -man etc/readme.man > $@
+$(datarootdir)/doc/fstrcmp/building.pdf: .mkdir.__datarootdir__doc_fstrcmp \
+		etc/building.pdf
+	$(INSTALL_DATA) etc/building.pdf $@
 
-etc/reference.ps: etc/reference.man etc/building.man etc/new.0.1.so etc/new.0.2.so etc/new.0.3.so etc/new.so etc/readme.man etc/ref-parts.so etc/ref-toc.so etc/version.so man/man1/fstrcmp.1 man/man1/fstrcmp_license.1 man/man1/z_copyright.so man/man3/fmemcmp.3 man/man3/fmemcmpi.3 man/man3/fstrcasecmp.3 man/man3/fstrcasecmpi.3 man/man3/fstrcmp.3 man/man3/fstrcmpi.3 man/man3/fstrcoll.3 man/man3/fstrcolli.3 man/man3/fwcscmp.3 man/man3/fwcscmpi.3
-	$(GROFF) -s -I. -t -man etc/reference.man > $@
+etc/readme.pdf: etc/new.0.1.so etc/new.0.2.so etc/new.0.3.so etc/new.0.4.so \
+		etc/new.0.5.so etc/new.0.6.so etc/readme.man \
+		man/man1/z_copyright.so
+	$(GROFF) -Tps -s -I. -t -man etc/readme.man > etc/readme.ps
+	ps2pdf etc/readme.ps $@
+	rm etc/readme.ps
 
-fstrcmp/main.lo: fstrcmp/main.c lib/ac/fcntl.h lib/ac/getopt.h lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/ac/sys/stat.h lib/ac/sys/time.h lib/ac/sys/types.h lib/ac/unistd.h lib/config.h lib/config.messy.h lib/fstrcmp.h lib/program_name.h lib/version_print.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c fstrcmp/main.c -o fstrcmp/main.lo
+$(datarootdir)/doc/fstrcmp/readme.pdf: .mkdir.__datarootdir__doc_fstrcmp \
+		etc/readme.pdf
+	$(INSTALL_DATA) etc/readme.pdf $@
 
-lib/ac/string.lo: lib/ac/string.c lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/gcc_attributes.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/ac/string.c -o lib/ac/string.lo
+etc/reference.pdf: etc/building.man etc/new.0.1.so etc/new.0.2.so \
+		etc/new.0.3.so etc/new.0.4.so etc/new.0.5.so etc/new.0.6.so \
+		etc/readme.man etc/ref-toc.so etc/reference.man \
+		man/man1/fstrcmp.1 man/man1/fstrcmp_license.1 \
+		man/man1/z_copyright.so man/man3/fmemcmp.3 man/man3/fmemcmpi.3 \
+		man/man3/fstrcasecmp.3 man/man3/fstrcasecmpi.3 \
+		man/man3/fstrcmp.3 man/man3/fstrcmpi.3 man/man3/fstrcoll.3 \
+		man/man3/fstrcolli.3 man/man3/fwcscmp.3 man/man3/fwcscmpi.3
+	$(GROFF) -Tps -s -I. -t -man etc/reference.man > etc/reference.ps
+	ps2pdf etc/reference.ps $@
+	rm etc/reference.ps
 
-lib/downcase.lo: lib/downcase.c lib/ac/ctype.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/downcase.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/downcase.c -o lib/downcase.lo
+$(datarootdir)/doc/fstrcmp/reference.pdf: .mkdir.__datarootdir__doc_fstrcmp \
+		etc/reference.pdf
+	$(INSTALL_DATA) etc/reference.pdf $@
 
-lib/fmemcmp.lo: lib/fmemcmp.c lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/minmax.h lib/nmalloc.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fmemcmp.c -o lib/fmemcmp.lo
+fstrcmp/main.$(OBJEXT) fstrcmp/main.lo: fstrcmp/main.c lib/ac/fcntl.h \
+		lib/ac/getopt.h lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h \
+		lib/ac/string.h lib/ac/sys/stat.h lib/ac/sys/time.h \
+		lib/ac/sys/types.h lib/ac/unistd.h lib/config.messy.h \
+		lib/fstrcmp.h lib/program_name.h lib/version_print.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		fstrcmp/main.c -o fstrcmp/main.lo
 
-lib/fmemcmpi.lo: lib/fmemcmpi.c lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/minmax.h lib/nmalloc.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fmemcmpi.c -o lib/fmemcmpi.lo
+lib/ac/string.$(OBJEXT) lib/ac/string.lo: lib/ac/stddef.h lib/ac/stdio.h \
+		lib/ac/stdlib.h lib/ac/string.c lib/ac/string.h \
+		lib/config.messy.h lib/gcc_attributes.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/ac/string.c -o lib/ac/string.lo
 
-lib/fstrcasecmp.lo: lib/fstrcasecmp.c lib/ac/stdlib.h lib/config.h lib/config.messy.h lib/downcase.h lib/fstrcmp.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcasecmp.c -o lib/fstrcasecmp.lo
+lib/downcase.$(OBJEXT) lib/downcase.lo: lib/ac/ctype.h lib/ac/stdlib.h \
+		lib/ac/string.h lib/config.messy.h lib/downcase.c lib/downcase.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/downcase.c -o lib/downcase.lo
 
-lib/fstrcasecmpi.lo: lib/fstrcasecmpi.c lib/ac/stdlib.h lib/config.h lib/config.messy.h lib/downcase.h lib/fstrcmp.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcasecmpi.c -o lib/fstrcasecmpi.lo
+lib/fmemcmp.$(OBJEXT) lib/fmemcmp.lo: lib/ac/stddef.h lib/ac/stdio.h \
+		lib/ac/stdlib.h lib/ac/string.h lib/config.messy.h \
+		lib/diffseq.h lib/fmemcmp.c lib/fstrcmp.h lib/minmax.h \
+		lib/nmalloc.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fmemcmp.c -o lib/fmemcmp.lo
 
-lib/fstrcmp.lo: lib/fstrcmp.c lib/ac/string.h lib/config.h lib/config.messy.h lib/fstrcmp.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcmp.c -o lib/fstrcmp.lo
+lib/fmemcmpi.$(OBJEXT) lib/fmemcmpi.lo: lib/ac/stddef.h lib/ac/stdio.h \
+		lib/ac/stdlib.h lib/ac/string.h lib/config.messy.h \
+		lib/diffseq.h lib/fmemcmpi.c lib/fstrcmp.h lib/minmax.h \
+		lib/nmalloc.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fmemcmpi.c -o lib/fmemcmpi.lo
 
-lib/.incl:
-	-$(INSTALL) -m 0755 -d $(includedir)
-	@-test -d $(includedir) && touch $@
-	@sleep 1
+lib/fstrcasecmp.$(OBJEXT) lib/fstrcasecmp.lo: lib/ac/stdlib.h \
+		lib/config.messy.h lib/downcase.h lib/fstrcasecmp.c \
+		lib/fstrcmp.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcasecmp.c -o lib/fstrcasecmp.lo
 
-$(includedir)/fstrcmp.h: lib/fstrcmp.h lib/.incl
+lib/fstrcasecmpi.$(OBJEXT) lib/fstrcasecmpi.lo: lib/ac/stdlib.h \
+		lib/config.messy.h lib/downcase.h lib/fstrcasecmpi.c \
+		lib/fstrcmp.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcasecmpi.c -o lib/fstrcasecmpi.lo
+
+lib/fstrcmp.$(OBJEXT) lib/fstrcmp.lo: lib/ac/string.h lib/config.messy.h \
+		lib/fstrcmp.c lib/fstrcmp.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcmp.c -o lib/fstrcmp.lo
+
+$(includedir)/fstrcmp.h: .mkdir.__includedir_ lib/fstrcmp.h
 	$(INSTALL_DATA) lib/fstrcmp.h $@
 
-lib/fstrcmpi.lo: lib/fstrcmpi.c lib/ac/string.h lib/config.h lib/config.messy.h lib/fstrcmp.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcmpi.c -o lib/fstrcmpi.lo
+lib/fstrcmpi.$(OBJEXT) lib/fstrcmpi.lo: lib/ac/string.h lib/config.messy.h \
+		lib/fstrcmp.h lib/fstrcmpi.c
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcmpi.c -o lib/fstrcmpi.lo
 
-lib/fstrcoll.lo: lib/fstrcoll.c lib/ac/stddef.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/fstrcmp.h lib/mbs_to_wcs.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcoll.c -o lib/fstrcoll.lo
+lib/fstrcoll.$(OBJEXT) lib/fstrcoll.lo: lib/ac/stddef.h lib/ac/stdlib.h \
+		lib/ac/string.h lib/config.messy.h lib/fstrcmp.h \
+		lib/fstrcoll.c lib/mbs_to_wcs.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcoll.c -o lib/fstrcoll.lo
 
-lib/fstrcolli.lo: lib/fstrcolli.c lib/ac/stddef.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/fstrcmp.h lib/mbs_to_wcs.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fstrcolli.c -o lib/fstrcolli.lo
+lib/fstrcolli.$(OBJEXT) lib/fstrcolli.lo: lib/ac/stddef.h lib/ac/stdlib.h \
+		lib/ac/string.h lib/config.messy.h lib/fstrcmp.h \
+		lib/fstrcolli.c lib/mbs_to_wcs.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fstrcolli.c -o lib/fstrcolli.lo
 
-lib/fwcscmp.lo: lib/fwcscmp.c lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/ac/wchar.h lib/config.h lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/minmax.h lib/nmalloc.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fwcscmp.c -o lib/fwcscmp.lo
+lib/fwcscmp.$(OBJEXT) lib/fwcscmp.lo: lib/ac/stddef.h lib/ac/stdio.h \
+		lib/ac/stdlib.h lib/ac/string.h lib/ac/wchar.h \
+		lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/fwcscmp.c \
+		lib/minmax.h lib/nmalloc.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fwcscmp.c -o lib/fwcscmp.lo
 
-lib/fwcscmpi.lo: lib/fwcscmpi.c lib/ac/stddef.h lib/ac/stdio.h lib/ac/stdlib.h lib/ac/string.h lib/ac/wchar.h lib/config.h lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/minmax.h lib/nmalloc.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/fwcscmpi.c -o lib/fwcscmpi.lo
+lib/fwcscmpi.$(OBJEXT) lib/fwcscmpi.lo: lib/ac/stddef.h lib/ac/stdio.h \
+		lib/ac/stdlib.h lib/ac/string.h lib/ac/wchar.h \
+		lib/config.messy.h lib/diffseq.h lib/fstrcmp.h lib/fwcscmpi.c \
+		lib/minmax.h lib/nmalloc.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/fwcscmpi.c -o lib/fwcscmpi.lo
 
-lib/mbs_to_wcs.lo: lib/mbs_to_wcs.c lib/ac/stddef.h lib/ac/stdlib.h lib/ac/string.h lib/config.h lib/config.messy.h lib/mbs_to_wcs.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/mbs_to_wcs.c -o lib/mbs_to_wcs.lo
+lib/mbs_to_wcs.$(OBJEXT) lib/mbs_to_wcs.lo: lib/ac/stddef.h lib/ac/stdlib.h \
+		lib/ac/string.h lib/config.messy.h lib/mbs_to_wcs.c \
+		lib/mbs_to_wcs.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/mbs_to_wcs.c -o lib/mbs_to_wcs.lo
 
-lib/nmalloc.lo: lib/nmalloc.c lib/ac/stddef.h lib/ac/stdlib.h lib/config.h lib/config.messy.h lib/nmalloc.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/nmalloc.c -o lib/nmalloc.lo
+lib/nmalloc.$(OBJEXT) lib/nmalloc.lo: lib/ac/stddef.h lib/ac/stdlib.h \
+		lib/config.messy.h lib/nmalloc.c lib/nmalloc.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/nmalloc.c -o lib/nmalloc.lo
 
-lib/program_name.lo: lib/program_name.c lib/ac/assert.h lib/ac/stddef.h lib/ac/stdlib.h lib/ac/string.h lib/ac/sys/types.h lib/ac/unistd.h lib/config.h lib/config.messy.h lib/program_name.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/program_name.c -o lib/program_name.lo
+lib/program_name.$(OBJEXT) lib/program_name.lo: lib/ac/assert.h \
+		lib/ac/stddef.h lib/ac/stdlib.h lib/ac/string.h \
+		lib/ac/sys/types.h lib/ac/unistd.h lib/config.messy.h \
+		lib/program_name.c lib/program_name.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/program_name.c -o lib/program_name.lo
 
-lib/version.lo: lib/version.c lib/patchlevel.h lib/version.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/version.c -o lib/version.lo
+lib/version.$(OBJEXT) lib/version.lo: lib/version.c lib/version.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/version.c -o lib/version.lo
 
-lib/version_print.lo: lib/version_print.c lib/ac/stdio.h lib/config.h lib/config.messy.h lib/version.h lib/version_print.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c lib/version_print.c -o lib/version_print.lo
+lib/version_print.$(OBJEXT) lib/version_print.lo: lib/ac/stdio.h \
+		lib/config.messy.h lib/version.h lib/version_print.c \
+		lib/version_print.h
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		lib/version_print.c -o lib/version_print.lo
 
-libdir/pkgconfig/fstrcmp.pc: libdir/pkgconfig/fstrcmp.pc.in ./config.status
-	CONFIG_FILES=$@:libdir/pkgconfig/fstrcmp.pc.in CONFIG_HEADERS= $(SH) ./config.status
+libdir/pkgconfig/fstrcmp.pc: config.status libdir/pkgconfig/fstrcmp.pc.in
+	CONFIG_FILES=$@:libdir/pkgconfig/fstrcmp.pc.in CONFIG_HEADERS= $(SH) \
+		config.status
 
-libdir/pkgconfig/.libdir: libdir/.libdir
-	-$(INSTALL) -m 0755 -d $(LIBDIR)/pkgconfig
-	@-test -d $(LIBDIR)/pkgconfig && touch $@
-	@sleep 1
-
-libdir/.libdir:
-	-$(INSTALL) -m 0755 -d $(LIBDIR)
-	@-test -d $(LIBDIR) && touch $@
-	@sleep 1
-
-$(LIBDIR)/pkgconfig/fstrcmp.pc: libdir/pkgconfig/fstrcmp.pc libdir/pkgconfig/.libdir
+$(libdir)/pkgconfig/fstrcmp.pc: .mkdir.__libdir__pkgconfig \
+		libdir/pkgconfig/fstrcmp.pc
 	$(INSTALL_DATA) libdir/pkgconfig/fstrcmp.pc $@
 
-man/man1/.mandir: man/.mandir
-	-$(INSTALL) -m 0755 -d $(mandir)/man1
-	@-test -d $(mandir)/man1 && touch $@
-	@sleep 1
+man/cat1/fstrcmp.1: man/man1/fstrcmp.1 man/man1/z_copyright.so
+	@mkdir -p man/cat1
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man1/fstrcmp.1 > $@
 
-man/.mandir:
-	-$(INSTALL) -m 0755 -d $(mandir)
-	@-test -d $(mandir) && touch $@
-	@sleep 1
+$(mandir)/man1/fstrcmp.1: .mkdir.__mandir__man1 man/man1/fstrcmp.1 \
+		man/man1/z_copyright.so
+	$(SOELIM) -I. man/man1/fstrcmp.1 | sed '/^[.]XX ./d' > \
+		man/man1/fstrcmp.1.tmp
+	$(INSTALL_DATA) man/man1/fstrcmp.1.tmp $@
+	@rm -f man/man1/fstrcmp.1.tmp
 
-$(mandir)/man1/fstrcmp.1: man/man1/fstrcmp.1 etc/version.so man/man1/z_copyright.so man/man1/.mandir
-	$(SOELIM) -I. -Iman/man1 man/man1/fstrcmp.1 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat1/fstrcmp_license.1: man/man1/fstrcmp_license.1
+	@mkdir -p man/cat1
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man \
+		man/man1/fstrcmp_license.1 > $@
 
-$(mandir)/man1/fstrcmp_license.1: man/man1/fstrcmp_license.1  man/man1/.mandir
-	$(SOELIM) -I. -Iman/man1 man/man1/fstrcmp_license.1 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man1/fstrcmp_license.1: .mkdir.__mandir__man1 \
+		man/man1/fstrcmp_license.1
+	sed '/^[.]XX ./d' < man/man1/fstrcmp_license.1 > \
+		man/man1/fstrcmp_license.1.tmp
+	$(INSTALL_DATA) man/man1/fstrcmp_license.1.tmp $@
+	@rm -f man/man1/fstrcmp_license.1.tmp
 
-man/man3/.mandir: man/.mandir
-	-$(INSTALL) -m 0755 -d $(mandir)/man3
-	@-test -d $(mandir)/man3 && touch $@
-	@sleep 1
+man/cat3/fmemcmp.3: man/man1/z_copyright.so man/man3/fmemcmp.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fmemcmp.3 > $@
 
-$(mandir)/man3/fmemcmp.3: man/man3/fmemcmp.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fmemcmp.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man3/fmemcmp.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fmemcmp.3
+	$(SOELIM) -I. man/man3/fmemcmp.3 | sed '/^[.]XX ./d' > \
+		man/man3/fmemcmp.3.tmp
+	$(INSTALL_DATA) man/man3/fmemcmp.3.tmp $@
+	@rm -f man/man3/fmemcmp.3.tmp
 
-$(mandir)/man3/fmemcmpi.3: man/man3/fmemcmpi.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fmemcmpi.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat3/fmemcmpi.3: man/man1/z_copyright.so man/man3/fmemcmpi.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fmemcmpi.3 > $@
 
-$(mandir)/man3/fstrcasecmp.3: man/man3/fstrcasecmp.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcasecmp.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man3/fmemcmpi.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fmemcmpi.3
+	$(SOELIM) -I. man/man3/fmemcmpi.3 | sed '/^[.]XX ./d' > \
+		man/man3/fmemcmpi.3.tmp
+	$(INSTALL_DATA) man/man3/fmemcmpi.3.tmp $@
+	@rm -f man/man3/fmemcmpi.3.tmp
 
-$(mandir)/man3/fstrcasecmpi.3: man/man3/fstrcasecmpi.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcasecmpi.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat3/fstrcasecmp.3: man/man1/z_copyright.so man/man3/fstrcasecmp.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcasecmp.3 > $@
 
-$(mandir)/man3/fstrcmp.3: man/man3/fstrcmp.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcmp.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man3/fstrcasecmp.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcasecmp.3
+	$(SOELIM) -I. man/man3/fstrcasecmp.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcasecmp.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcasecmp.3.tmp $@
+	@rm -f man/man3/fstrcasecmp.3.tmp
 
-$(mandir)/man3/fstrcmpi.3: man/man3/fstrcmpi.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcmpi.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat3/fstrcasecmpi.3: man/man1/z_copyright.so man/man3/fstrcasecmpi.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcasecmpi.3 > \
+		$@
 
-$(mandir)/man3/fstrcoll.3: man/man3/fstrcoll.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcoll.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man3/fstrcasecmpi.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcasecmpi.3
+	$(SOELIM) -I. man/man3/fstrcasecmpi.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcasecmpi.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcasecmpi.3.tmp $@
+	@rm -f man/man3/fstrcasecmpi.3.tmp
 
-$(mandir)/man3/fstrcolli.3: man/man3/fstrcolli.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fstrcolli.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat3/fstrcmp.3: man/man1/z_copyright.so man/man3/fstrcmp.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcmp.3 > $@
 
-$(mandir)/man3/fwcscmp.3: man/man3/fwcscmp.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fwcscmp.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+$(mandir)/man3/fstrcmp.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcmp.3
+	$(SOELIM) -I. man/man3/fstrcmp.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcmp.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcmp.3.tmp $@
+	@rm -f man/man3/fstrcmp.3.tmp
 
-$(mandir)/man3/fwcscmpi.3: man/man3/fwcscmpi.3 etc/version.so man/man1/z_copyright.so man/man3/.mandir
-	$(SOELIM) -I. -Iman/man3 man/man3/fwcscmpi.3 > tmp
-	$(INSTALL_DATA) tmp $@
-	@rm -f tmp
+man/cat3/fstrcmpi.3: man/man1/z_copyright.so man/man3/fstrcmpi.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcmpi.3 > $@
 
-script/test_prelude: script/test_prelude.in ./config.status
-	CONFIG_FILES=$@:script/test_prelude.in CONFIG_HEADERS= $(SH) ./config.status
+$(mandir)/man3/fstrcmpi.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcmpi.3
+	$(SOELIM) -I. man/man3/fstrcmpi.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcmpi.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcmpi.3.tmp $@
+	@rm -f man/man3/fstrcmpi.3.tmp
 
-bin/test_prelude$(EXEEXT): script/test_prelude .bin
-	cp script/test_prelude $@
+man/cat3/fstrcoll.3: man/man1/z_copyright.so man/man3/fstrcoll.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcoll.3 > $@
+
+$(mandir)/man3/fstrcoll.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcoll.3
+	$(SOELIM) -I. man/man3/fstrcoll.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcoll.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcoll.3.tmp $@
+	@rm -f man/man3/fstrcoll.3.tmp
+
+man/cat3/fstrcolli.3: man/man1/z_copyright.so man/man3/fstrcolli.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fstrcolli.3 > $@
+
+$(mandir)/man3/fstrcolli.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fstrcolli.3
+	$(SOELIM) -I. man/man3/fstrcolli.3 | sed '/^[.]XX ./d' > \
+		man/man3/fstrcolli.3.tmp
+	$(INSTALL_DATA) man/man3/fstrcolli.3.tmp $@
+	@rm -f man/man3/fstrcolli.3.tmp
+
+man/cat3/fwcscmp.3: man/man1/z_copyright.so man/man3/fwcscmp.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fwcscmp.3 > $@
+
+$(mandir)/man3/fwcscmp.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fwcscmp.3
+	$(SOELIM) -I. man/man3/fwcscmp.3 | sed '/^[.]XX ./d' > \
+		man/man3/fwcscmp.3.tmp
+	$(INSTALL_DATA) man/man3/fwcscmp.3.tmp $@
+	@rm -f man/man3/fwcscmp.3.tmp
+
+man/cat3/fwcscmpi.3: man/man1/z_copyright.so man/man3/fwcscmpi.3
+	@mkdir -p man/cat3
+	GROFF_NO_SGR=-c $(GROFF) -I. -Tascii -t -man man/man3/fwcscmpi.3 > $@
+
+$(mandir)/man3/fwcscmpi.3: .mkdir.__mandir__man3 man/man1/z_copyright.so \
+		man/man3/fwcscmpi.3
+	$(SOELIM) -I. man/man3/fwcscmpi.3 | sed '/^[.]XX ./d' > \
+		man/man3/fwcscmpi.3.tmp
+	$(INSTALL_DATA) man/man3/fwcscmpi.3.tmp $@
+	@rm -f man/man3/fwcscmpi.3.tmp
+
+script/test_prelude.sh: config.status script/test_prelude.sh.in
+	CONFIG_FILES=$@:script/test_prelude.sh.in CONFIG_HEADERS= $(SH) \
+		config.status
+
+bin/test_prelude$(EXEEXT): .bin script/test_prelude.sh
+	cp script/test_prelude.sh $@
 	chmod a+rx $@
 
-$(bindir)/$(PROGRAM_PREFIX)test_prelude$(PROGRAM_SUFFIX)$(EXEEXT): bin/test_prelude$(EXEEXT) .bindir
-	$(INSTALL_SCRIPT) bin/test_prelude$(EXEEXT) $@
-
-t0001a: test/00/t0001a.sh all
+t0001a: all test/00/t0001a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0001a.sh
 
-t0002a: test/00/t0002a.sh all
+t0002a: all test/00/t0002a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0002a.sh
 
-t0003a: test/00/t0003a.sh all
+t0003a: all test/00/t0003a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0003a.sh
 
-t0004a: test/00/t0004a.sh all
+t0004a: all test/00/t0004a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0004a.sh
 
-t0005a: test/00/t0005a.sh all
+t0005a: all test/00/t0005a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0005a.sh
 
-t0006a: test/00/t0006a.sh all
+t0006a: all test/00/t0006a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0006a.sh
 
-t0007a: test/00/t0007a.sh all
+t0007a: all test/00/t0007a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0007a.sh
 
-t0008a: test/00/t0008a.sh all
+t0008a: all test/00/t0008a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0008a.sh
 
-t0009a: test/00/t0009a.sh all
+t0009a: all test/00/t0009a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0009a.sh
 
-t0010a: test/00/t0010a.sh all
+t0010a: all test/00/t0010a.sh
 	PATH=`pwd`/bin:$$PATH $(SH) test/00/t0010a.sh
 
-test_user/main.lo: test_user/main.c lib/ac/pwd.h lib/ac/stddef.h lib/ac/stdio.h lib/ac/sys/types.h lib/ac/unistd.h lib/config.h lib/config.messy.h
-	$(LIBTOOL) --mode=compile $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c test_user/main.c -o test_user/main.lo
+test_user/main.$(OBJEXT) test_user/main.lo: lib/ac/pwd.h lib/ac/stddef.h \
+		lib/ac/stdio.h lib/ac/sys/types.h lib/ac/unistd.h \
+		lib/config.messy.h test_user/main.c
+	$(LIBTOOL) --mode=compile --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -I. -c \
+		test_user/main.c -o test_user/main.lo
 
-lib_obj = lib/ac/string.lo lib/downcase.lo lib/fmemcmp.lo lib/fmemcmpi.lo lib/fstrcasecmp.lo lib/fstrcasecmpi.lo lib/fstrcmp.lo lib/fstrcmpi.lo lib/fstrcoll.lo lib/fstrcolli.lo lib/fwcscmp.lo lib/fwcscmpi.lo lib/mbs_to_wcs.lo lib/nmalloc.lo lib/program_name.lo lib/version.lo lib/version_print.lo
+web-src/icon1.png: web-src/icon1.png.uue
+	uudecode -o $@ web-src/icon1.png.uue
+
+web-src/icon2.png: web-src/icon2.png.uue
+	uudecode -o $@ web-src/icon2.png.uue
+
+#
+# The lib/libfstrcmp.la library.
+#
+lib_obj = lib/ac/string.lo lib/downcase.lo lib/fmemcmp.lo lib/fmemcmpi.lo \
+		lib/fstrcasecmp.lo lib/fstrcasecmpi.lo lib/fstrcmp.lo \
+		lib/fstrcmpi.lo lib/fstrcoll.lo lib/fstrcolli.lo \
+		lib/fwcscmp.lo lib/fwcscmpi.lo lib/mbs_to_wcs.lo \
+		lib/nmalloc.lo lib/program_name.lo lib/version.lo \
+		lib/version_print.lo
 
 lib/libfstrcmp.la: $(lib_obj)
 	rm -f $@
-	$(LIBTOOL) --mode=link $(CC) $(CPPFLAGS) $(CFLAGS) -o $@  $(lib_obj) $(LIBS) -rpath $(LIBDIR) -version-info 2:0:2
+	$(LIBTOOL) --mode=link --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) \
+		-o $@ $(lib_obj) $(LIBS) -rpath $(libdir) -version-info 5:0:5
 
-$(LIBDIR)/libfstrcmp.la: lib/libfstrcmp.la
+#
+# The install of the *.la file automatically causes "$(LIBTOOL) --mode=install"
+# to install the *.a and *.so* files as well, which is why you don't see them
+# explicitly mentioned here.
+#
+$(libdir)/libfstrcmp.la: .mkdir.__libdir_ lib/libfstrcmp.la
 	$(LIBTOOL) --mode=install $(INSTALL_DATA) lib/libfstrcmp.la $@
 
+.mkdir.__bindir_:
+	-$(INSTALL_DIR) $(bindir)
+	@-test -d $(bindir) && touch $@
+	@sleep 1
+
+.mkdir.__datarootdir_:
+	-$(INSTALL_DIR) $(datarootdir)
+	@-test -d $(datarootdir) && touch $@
+	@sleep 1
+
+.mkdir.__datarootdir__doc: .mkdir.__datarootdir_
+	-$(INSTALL_DIR) $(datarootdir)/doc
+	@-test -d $(datarootdir)/doc && touch $@
+	@sleep 1
+
+.mkdir.__datarootdir__doc_fstrcmp: .mkdir.__datarootdir__doc
+	-$(INSTALL_DIR) $(datarootdir)/doc/fstrcmp
+	@-test -d $(datarootdir)/doc/fstrcmp && touch $@
+	@sleep 1
+
+.mkdir.__includedir_:
+	-$(INSTALL_DIR) $(includedir)
+	@-test -d $(includedir) && touch $@
+	@sleep 1
+
+.mkdir.__libdir_:
+	-$(INSTALL_DIR) $(libdir)
+	@-test -d $(libdir) && touch $@
+	@sleep 1
+
+.mkdir.__libdir__pkgconfig: .mkdir.__libdir_
+	-$(INSTALL_DIR) $(libdir)/pkgconfig
+	@-test -d $(libdir)/pkgconfig && touch $@
+	@sleep 1
+
+.mkdir.__mandir_:
+	-$(INSTALL_DIR) $(mandir)
+	@-test -d $(mandir) && touch $@
+	@sleep 1
+
+.mkdir.__mandir__man1: .mkdir.__mandir_
+	-$(INSTALL_DIR) $(mandir)/man1
+	@-test -d $(mandir)/man1 && touch $@
+	@sleep 1
+
+.mkdir.__mandir__man3: .mkdir.__mandir_
+	-$(INSTALL_DIR) $(mandir)/man3
+	@-test -d $(mandir)/man3 && touch $@
+	@sleep 1
+
+#
+# The fstrcmp program.
+#
 fstrcmp_obj = fstrcmp/main.lo
 
-bin/fstrcmp$(EXEEXT): $(fstrcmp_obj) lib/libfstrcmp.la .bin
-	$(LIBTOOL) --mode=link $(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $(fstrcmp_obj) lib/libfstrcmp.la
+bin/fstrcmp$(EXEEXT): $(fstrcmp_obj) .bin lib/libfstrcmp.la
+	$(LIBTOOL) --mode=link --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -o $@ \
+		$(fstrcmp_obj) lib/libfstrcmp.la $(LDFLAGS) $(LIBS)
 
-$(bindir)/fstrcmp$(EXEEXT): bin/fstrcmp$(EXEEXT) .bindir
+$(bindir)/fstrcmp$(EXEEXT): .mkdir.__bindir_ bin/fstrcmp$(EXEEXT)
 	$(LIBTOOL) --mode=install $(INSTALL_PROGRAM) bin/fstrcmp$(EXEEXT) $@
 
+#
+# The test_user program.
+#
 test_user_obj = test_user/main.lo
 
-bin/test_user$(EXEEXT): $(test_user_obj) lib/libfstrcmp.la .bin
-	$(LIBTOOL) --mode=link $(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $(test_user_obj) lib/libfstrcmp.la
-
-$(bindir)/test_user$(EXEEXT): bin/test_user$(EXEEXT) .bindir
-	$(LIBTOOL) --mode=install $(INSTALL_PROGRAM) bin/test_user$(EXEEXT) $@
+bin/test_user$(EXEEXT): $(test_user_obj) .bin lib/libfstrcmp.la
+	$(LIBTOOL) --mode=link --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) -o $@ \
+		$(test_user_obj) lib/libfstrcmp.la $(LDFLAGS) $(LIBS)
 
 all: all-bin all-doc
+
 all-bin: bin/fstrcmp$(EXEEXT) bin/test_prelude$(EXEEXT) bin/test_user$(EXEEXT)
-all-doc: etc/building.ps etc/readme.ps etc/reference.ps
+
+all-doc: etc/building.pdf etc/readme.pdf etc/reference.pdf man/cat1/fstrcmp.1 \
+		man/cat1/fstrcmp_license.1 man/cat3/fmemcmp.3 \
+		man/cat3/fmemcmpi.3 man/cat3/fstrcasecmp.3 \
+		man/cat3/fstrcasecmpi.3 man/cat3/fstrcmp.3 man/cat3/fstrcmpi.3 \
+		man/cat3/fstrcoll.3 man/cat3/fstrcolli.3 man/cat3/fwcscmp.3 \
+		man/cat3/fwcscmpi.3
 
 .bin:
 	-mkdir bin
@@ -397,88 +605,102 @@ all-doc: etc/building.ps etc/readme.ps etc/reference.ps
 	@-test -d bin && touch $@
 	@sleep 1
 
-.bindir:
-	-$(INSTALL) -m 0755 -d $(bindir)
-	@-test -d $(bindir) && touch $@
-	@sleep 1
-
 check: sure
 
-sure: \
-t0001a \
-t0002a \
-t0003a \
-t0004a \
-t0005a \
-t0006a \
-t0007a \
-t0008a \
-t0009a \
-t0010a
+test_files = t0001a t0002a t0003a t0004a t0005a t0006a t0007a t0008a t0009a \
+		t0010a
+
+sure: $(test_files)
 	@echo Passed All Tests
 
+clean: clean-bin clean-doc clean-misc clean-obj
+
+clean-bin:
+	rm -f bin/fstrcmp$(EXEEXT) bin/test_prelude$(EXEEXT)
+	rm -f bin/test_user$(EXEEXT)
+
+clean-doc:
+	rm -f etc/building.pdf etc/readme.pdf etc/reference.pdf
+	rm -f man/cat1/fstrcmp.1 man/cat1/fstrcmp_license.1 man/cat3/fmemcmp.3
+	rm -f man/cat3/fmemcmpi.3 man/cat3/fstrcasecmp.3 man/cat3/fstrcasecmpi.3
+	rm -f man/cat3/fstrcmp.3 man/cat3/fstrcmpi.3 man/cat3/fstrcoll.3
+	rm -f man/cat3/fstrcolli.3 man/cat3/fwcscmp.3 man/cat3/fwcscmpi.3
+
+clean-misc:
+	rm -f .bin .mkdir.__bindir_ .mkdir.__datarootdir_
+	rm -f .mkdir.__datarootdir__doc .mkdir.__datarootdir__doc_fstrcmp
+	rm -f .mkdir.__includedir_ .mkdir.__libdir_ .mkdir.__libdir__pkgconfig
+	rm -f .mkdir.__mandir_ .mkdir.__mandir__man1 .mkdir.__mandir__man3 core
+	rm -f etc/building.pdf etc/readme.pdf etc/reference.pdf
+	rm -f web-src/icon1.png web-src/icon2.png
+
 clean-obj:
-	rm -f .bin
-	rm -f .bindir
-	rm -f 'bin/test_prelude$(EXEEXT)'
-	rm -f core
-	rm -f fstrcmp/main.lo
-	rm -f lib/.incl
-	rm -f lib/ac/string.lo
-	rm -f lib/downcase.lo
-	rm -f lib/fmemcmp.lo
-	rm -f lib/fmemcmpi.lo
-	rm -f lib/fstrcasecmp.lo
-	rm -f lib/fstrcasecmpi.lo
-	rm -f lib/fstrcmp.lo
-	rm -f lib/fstrcmpi.lo
-	rm -f lib/fstrcoll.lo
-	rm -f lib/fstrcolli.lo
-	rm -f lib/fwcscmp.lo
-	rm -f lib/fwcscmpi.lo
-	rm -f lib/libfstrcmp.la
-	rm -f lib/mbs_to_wcs.lo
-	rm -f lib/nmalloc.lo
-	rm -f lib/program_name.lo
-	rm -f lib/version.lo
-	rm -f lib/version_print.lo
-	rm -f libdir/.libdir
-	rm -f libdir/pkgconfig/.libdir
-	rm -f man/.mandir
-	rm -f man/man1/.mandir
-	rm -f man/man3/.mandir
-	rm -f test_user/main.lo
-	rm -f y.output
-	rm -f y.tab.c
-	rm -f y.tab.h
+	rm -f fstrcmp/main.lo fstrcmp/main.o lib/ac/string.lo lib/ac/string.o
+	rm -f lib/downcase.lo lib/downcase.o lib/fmemcmp.lo lib/fmemcmp.o
+	rm -f lib/fmemcmpi.lo lib/fmemcmpi.o lib/fstrcasecmp.lo
+	rm -f lib/fstrcasecmp.o lib/fstrcasecmpi.lo lib/fstrcasecmpi.o
+	rm -f lib/fstrcmp.lo lib/fstrcmp.o lib/fstrcmpi.lo lib/fstrcmpi.o
+	rm -f lib/fstrcoll.lo lib/fstrcoll.o lib/fstrcolli.lo lib/fstrcolli.o
+	rm -f lib/fwcscmp.lo lib/fwcscmp.o lib/fwcscmpi.lo lib/fwcscmpi.o
+	rm -f lib/libfstrcmp.a lib/libfstrcmp.la lib/mbs_to_wcs.lo
+	rm -f lib/mbs_to_wcs.o lib/nmalloc.lo lib/nmalloc.o lib/program_name.lo
+	rm -f lib/program_name.o lib/version.lo lib/version.o
+	rm -f lib/version_print.lo lib/version_print.o test_user/main.lo
+	rm -f test_user/main.o
 
-clean: clean-obj
-	rm -f 'bin/fstrcmp$(EXEEXT)'
-	rm -f 'bin/test_prelude$(EXEEXT)'
-	rm -f 'bin/test_user$(EXEEXT)'
-	rm -f etc/building.ps
-	rm -f etc/readme.ps
-	rm -f etc/reference.ps
+distclean: clean distclean-directories distclean-files
 
-distclean: clean
-	rm -f Makefile
-	rm -f config.cache
-	rm -f config.log
-	rm -f config.status
-	rm -f lib/config.h
-	rm -f libdir/pkgconfig/fstrcmp.pc
-	rm -f script/test_prelude
+distclean-files:
+	rm -f Makefile config.cache config.log config.status lib/config.h
+	rm -f libdir/pkgconfig/fstrcmp.pc script/test_prelude.sh
 
-install-bin: $(bindir)/fstrcmp
+distclean-directories:
+	rm -rf bin fstrcmp/.libs lib/.libs lib/ac/.libs test_user/.libs
 
-install-man: $(mandir)/man1/fstrcmp.1 $(mandir)/man1/fstrcmp_license.1 $(mandir)/man3/fmemcmp.3 $(mandir)/man3/fmemcmpi.3 $(mandir)/man3/fstrcasecmp.3 $(mandir)/man3/fstrcasecmpi.3 $(mandir)/man3/fstrcmp.3 $(mandir)/man3/fstrcmpi.3 $(mandir)/man3/fstrcoll.3 $(mandir)/man3/fstrcolli.3 $(mandir)/man3/fwcscmp.3 $(mandir)/man3/fwcscmpi.3
+install: install-bin install-doc install-include install-libdir install-man
 
-install-libdir: $(LIBDIR)/libfstrcmp.la $(LIBDIR)/pkgconfig/fstrcmp.pc
+install-bin: $(bindir)/fstrcmp$(EXEEXT)
 
-install-include: \
-$(includedir)/fstrcmp.h
+install-doc: $(datarootdir)/doc/fstrcmp/building.pdf \
+		$(datarootdir)/doc/fstrcmp/readme.pdf \
+		$(datarootdir)/doc/fstrcmp/reference.pdf
 
-install: install-bin install-man install-libdir install-include
+install-include: $(includedir)/fstrcmp.h
+
+#
+# The install of the *.la file automatically causes "$(LIBTOOL) --mode=install"
+# to install the *.a and *.so* files as well, which is why you don't see them
+# explicitly mentioned here.
+#
+install-libdir: $(libdir)/libfstrcmp.la $(libdir)/pkgconfig/fstrcmp.pc
+
+install-man: $(mandir)/man1/fstrcmp.1 $(mandir)/man1/fstrcmp_license.1 \
+		$(mandir)/man3/fmemcmp.3 $(mandir)/man3/fmemcmpi.3 \
+		$(mandir)/man3/fstrcasecmp.3 $(mandir)/man3/fstrcasecmpi.3 \
+		$(mandir)/man3/fstrcmp.3 $(mandir)/man3/fstrcmpi.3 \
+		$(mandir)/man3/fstrcoll.3 $(mandir)/man3/fstrcolli.3 \
+		$(mandir)/man3/fwcscmp.3 $(mandir)/man3/fwcscmpi.3
+
+uninstall:
+	rm -f $(bindir)/fstrcmp$(EXEEXT) $(datarootdir)/doc/fstrcmp/building.pdf
+	rm -f $(datarootdir)/doc/fstrcmp/readme.pdf
+	rm -f $(datarootdir)/doc/fstrcmp/reference.pdf $(includedir)/fstrcmp.h
+	rm -f $(libdir)/libfstrcmp.a $(libdir)/libfstrcmp.la
+	rm -f $(libdir)/libfstrcmp.so* $(libdir)/pkgconfig/fstrcmp.pc
+	rm -f $(mandir)/man1/fstrcmp.1 $(mandir)/man1/fstrcmp_license.1
+	rm -f $(mandir)/man3/fmemcmp.3 $(mandir)/man3/fmemcmpi.3
+	rm -f $(mandir)/man3/fstrcasecmp.3 $(mandir)/man3/fstrcasecmpi.3
+	rm -f $(mandir)/man3/fstrcmp.3 $(mandir)/man3/fstrcmpi.3
+	rm -f $(mandir)/man3/fstrcoll.3 $(mandir)/man3/fstrcolli.3
+	rm -f $(mandir)/man3/fwcscmp.3 $(mandir)/man3/fwcscmpi.3
+
+.PHONY: all all-bin all-doc check clean clean-bin clean-doc distclean \
+		distclean-directories distclean-files install install-bin \
+		install-include install-libdir install-mandir sure t0001a \
+		t0002a t0003a t0004a t0005a t0006a t0007a t0008a t0009a t0010a \
+		the-default-target
+
+# vim: set ts=8 sw=8 noet :
 #
 # fstrcmp - fuzzy string compare library
 # Copyright (C) 2009 Peter Miller
