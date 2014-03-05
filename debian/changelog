@@ -1,11 +1,33 @@
-fstrcmp (0.6.D001-1) unstable; urgency=low
+fstrcmp (0.7.D001-1) unstable; urgency=low
 
-  * This change set prepares the fstrcmp project for the next public release.
+  * This change set prepares he Fstrvmp projet fo rthe next public release.
   * 0.5.D004: Closes: #694939
+  * 0.6.D003: Closes: #737341
   * This is a summary, see earlier changelog entries for details of individual
     bug fixes.
 
- -- Peter Miller <pmiller@opensource.org.au>  Wed, 05 Dec 2012 17:47:33 +1100
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 05 Mar 2014 11:13:44 +1100
+
+fstrcmp (0.6.D003-1) unstable; urgency=low
+
+  * This change set updates the deian/control file to cope with the new
+    arvhiteture support, anddeal with out-of-date ./configure scripts, etc.
+  * Debian: Closes: #737341
+
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 05 Mar 2014 11:03:40 +1100
+
+fstrcmp (0.6.D002-1) unstable; urgency=low
+
+  * This change set removes a duplicate file from the tarball, which caused some
+    tar implementations to barf, and thus caused the package to fal to build.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 19 Feb 2014 20:08:27 +1100
+
+fstrcmp (0.6.D001-1) unstable; urgency=low
+
+  * This change set prepares the fstrcmp project for the next public release.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Wed, 05 Dec 2012 17:48:18 +1100
 
 fstrcmp (0.5.D004-1) unstable; urgency=low
 

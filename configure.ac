@@ -1,6 +1,6 @@
 dnl!
 dnl! fstrcmp - fuzzy string compare library
-dnl! Copyright (C) 2009, 2012 Peter Miller
+dnl! Copyright (C) 2009, 2012, 2014 Peter Miller
 dnl! Written by Peter Miller <pmiller@opensource.org.au>
 dnl!
 dnl! This program is free software; you can redistribute it and/or
@@ -50,8 +50,8 @@ AC_DEFUN([AC_ADD_CFLAGS],
 AC_ADD_CFLAGS(-Wall)
 AC_ADD_CFLAGS(-Wextra)
 AC_ADD_CFLAGS(-Wshadow)
-AC_ADD_CFLAGS(-Werror)
-AC_ADD_CFLAGS([-Wl,--as-needed])
+dnl! AC_ADD_CFLAGS(-Werror)
+dnl! AC_ADD_CFLAGS([-Wl,--as-needed])
 
 AC_CHECK_PROGS(LIBTOOL, libtool)
 
@@ -285,7 +285,7 @@ AC_SUBST(PROGRAM_SUFFIX)
 AH_TOP(
 [/*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009, 2012 Peter Miller
+ * Copyright (C) 2009, 2012, 2014 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

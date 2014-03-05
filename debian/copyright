@@ -49,7 +49,8 @@ Files: fstrcmp/main.c
  lib/fstrcmp.c
  lib/fstrcmpi.c
  test_user/main.c
-Copyright: 2009, 2012 Peter Miller
+Copyright: 2009, 2012, 2014, Peter Miller
+ 2009, 2014 Peter Miller
  2009, Peter Miller
 License: GPL-3+
  On Debian systems, the complete text of the GNU
