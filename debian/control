@@ -5,7 +5,7 @@ Maintainer: Peter Miller <pmiller@opensource.org.au>
 Homepage: http://fstrcmp.sourceforge.net/
 DM-Upload-Allowed: yes
 Build-Depends: autotools-dev, debhelper (>= 5), dh-autoreconf, ghostscript,
- groff, libtool
+ groff, libtool, libtool-bin
 Standards-Version: 3.9.3
 
 Package: fstrcmp
