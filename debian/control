@@ -1,10 +1,10 @@
 Source: fstrcmp
 Section: devel
 Priority: optional
-Maintainer: Peter Miller <pmiller@opensource.org.au>
+Maintainer: Debian QA Group <packages@qa.debian.org>
 Homepage: http://fstrcmp.sourceforge.net/
 DM-Upload-Allowed: yes
-Build-Depends: autotools-dev, debhelper (>= 5), dh-autoreconf, ghostscript,
+Build-Depends: autotools-dev, debhelper (>= 7), dh-autoreconf, ghostscript,
  groff, libtool, libtool-bin
 Standards-Version: 3.9.3
 

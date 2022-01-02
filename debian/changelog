@@ -1,3 +1,11 @@
+fstrcmp (0.7.D001-2) unstable; urgency=medium
+
+  * QA upload.
+  * Orphan the package.  See #765334
+  * Bump debhelper compat level to 7.  Closes: #965529
+
+ -- Mattia Rizzolo <mattia@debian.org>  Sun, 02 Jan 2022 15:30:17 +0100
+
 fstrcmp (0.7.D001-1.2) unstable; urgency=medium
 
   * Non maintainer upload by the Reproducible Builds team.
