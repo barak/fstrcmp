@@ -3,10 +3,10 @@ Section: devel
 Priority: optional
 Maintainer: Debian QA Group <packages@qa.debian.org>
 Homepage: http://fstrcmp.sourceforge.net/
-DM-Upload-Allowed: yes
-Build-Depends: autotools-dev, debhelper (>= 7), dh-autoreconf, ghostscript,
+Build-Depends: debhelper-compat (= 13), ghostscript,
  groff, libtool, libtool-bin
 Standards-Version: 3.9.3
+Rules-Requires-Root: no
 
 Package: fstrcmp
 Architecture: any
@@ -31,14 +31,6 @@ Architecture: any
 Description: fuzzy string compare library - runtime library
  library of fuzzy string comparison functions
 Depends: ${misc:Depends}, ${shlibs:Depends}
-
-Package: libfstrcmp0-dbg
-Section: debug
-Priority: extra
-Architecture: any
-Description: fuzzy string compare library - debugging symbols
- library of fuzzy string comparison functions
-Depends: ${misc:Depends}, ${shlibs:Depends}, libfstrcmp0 (= ${binary:Version})
 
 Package: libfstrcmp-dev
 Section: libdevel

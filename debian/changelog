@@ -1,3 +1,15 @@
+fstrcmp (0.7.D001-3) unstable; urgency=medium
+
+  * QA upload.
+  * Switch to source format "3.0 (quilt)". (Closes: #1007519)
+  * debian/control: Remove obsolete "DM-Upload-Allowed" field.
+  * Remove obsolete libfstrcmp0-dbg package.
+  * Convert to "dh" and debhelper-compat 13. (Closes: #1011479)
+  * Install pkgconfig file in multi-arch dir.
+  * debian/control: Set Rules-Requires-Root to "no".
+
+ -- Vagrant Cascadian <vagrant@reproducible-builds.org>  Sun, 10 Jul 2022 17:23:23 -0700
+
 fstrcmp (0.7.D001-2) unstable; urgency=medium
 
   * QA upload.
@@ -265,4 +277,3 @@ fstrcmp (0.0.D001-1) unstable; urgency=low
   * Initial project skeleton.
 
  -- Peter Miller <pmiller@opensource.org.au>  Tue, 02 Jun 2009 17:47:22 +1000
-
