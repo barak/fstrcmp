@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller.
+ * Copyright (C) 2009, 2011 Peter Miller.
  *
  * Derived from gettext 0.17
  * Analyze differences between two vectors.
@@ -209,7 +209,9 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
     for (c = 1; ; ++c)
     {
         OFFSET d;               /* Active diagonal. */
+#ifdef USE_HEURISTIC
         int big_snake = 0;
+#endif
 
         /* Extend the top-down search by an edit step in each diagonal. */
         if (fmin > dmin)
@@ -235,8 +237,10 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
                 x++, y++
             )
                 ;
+#ifdef USE_HEURISTIC
             if (x - x0 > SNAKE_LIMIT)
                 big_snake = 1;
+#endif
             fd[d] = x;
             if (odd && bmin <= d && d <= bmax && bd[d] <= x)
             {
@@ -272,8 +276,10 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
                 x--, y--
             )
                 ;
+#ifdef USE_HEURISTIC
             if (x0 - x > SNAKE_LIMIT)
                 big_snake = 1;
+#endif
             bd[d] = x;
             if (!odd && fmin <= d && d <= fmax && x <= fd[d])
             {
@@ -400,10 +406,10 @@ diag(OFFSET xoff, OFFSET xlim, OFFSET yoff, OFFSET ylim, int find_minimal,
          */
         if (c >= ctxt->too_expensive)
         {
-            OFFSET fxybest;
-            OFFSET fxbest IF_LINT( = 0);
-            OFFSET bxybest;
-            OFFSET bxbest IF_LINT( = 0);
+            OFFSET fxybest = 0;
+            OFFSET fxbest = 0;
+            OFFSET bxybest = 0;
+            OFFSET bxbest = 0;
 
             /*
              * Find forward diagonal that maximizes X + Y.

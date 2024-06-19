@@ -1,6 +1,6 @@
 .\"
 .\" fstrcmp - fuzzy string compare library
-.\" Copyright (C) 2009 Peter Miller
+.\" Copyright (C) 2009, 2011 Peter Miller
 .\" Written by Peter Miller <pmiller@opensource.org.au>
 .\"
 .\" This program is free software; you can redistribute it and/or modify
@@ -20,7 +20,9 @@
 .TH fmemcmp 3
 .SH NAME
 fmemcmp \- fuzzy comparison of two memory areas
+.if require_index \{
 .XX "fmemcmp(3)" "fuzzy comparison of two memory areas"
+.\}
 .SH SYNOPSIS
 #include <fstrcmp.h>
 .sp 0.3
@@ -41,7 +43,7 @@ the \f[I]size2\fP bytes pointed to by \f[I]data2\fP.
 .SH RETURN VALUE
 The \f[B]fmemcmp\fP function returns a floating point value between
 0.0 and FSTRCMP_IDENTICAL.  A value of 0.0 means the memory areas are
-utterly un-alike.  A value of FSTRCMP_IDENTICAL means the memory areas are
+utterly un\[hy]alike.  A value of FSTRCMP_IDENTICAL means the memory areas are
 identical.  A value of more than FSTRCMP_THRESHOLD (it lies between 0.0
 and FSTRCMP_IDENTICAL) would be considered "similar" by most people.
 .PP

@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # fstrcmp - fuzzy string compare library
-# Copyright (C) 2009 Peter Miller
+# Copyright (C) 2009, 2011 Peter Miller
 # Written by Peter Miller <pmiller@opensource.org.au>
 #
 # This program is free software; you can redistribute it and/or modify
@@ -53,4 +53,4 @@ cd $project_minus
 debuild $key -sa
 cd ..
 rm -rf $project_minus
-lintian *.changes
+lintian -iI --pedantic *.changes

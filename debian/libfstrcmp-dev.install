@@ -1,0 +1,4 @@
+usr/include/fstrcmp.h
+usr/lib/libfstrcmp.a
+usr/lib/libfstrcmp.so
+usr/lib/pkgconfig/fstrcmp.pc
