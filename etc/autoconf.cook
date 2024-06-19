@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009, 2012 Peter Miller
+ * Copyright (C) 2009, 2012, 2014 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -67,7 +67,7 @@ configured_files =
     ];
 configured_files: [configured_files];
 
-configure: etc/configure.ac install-sh config.guess config.sub
+configure: configure.ac install-sh config.guess config.sub
 {
     /*
      * unfortunately,
@@ -82,7 +82,7 @@ configure: etc/configure.ac install-sh config.guess config.sub
     if [not [exists config.sub]] then
         ln -s [resolve config.sub] config.sub
             set clearstat;
-    [autoconf] [resolve etc/configure.ac] > [target];
+    [autoconf] [resolve configure.ac] > [target];
     chmod 755 [target];
 }
 
@@ -202,9 +202,9 @@ config.status: configure install-sh config.sub config.guess
     ;
 }
 
-lib/config.h.in: etc/configure.ac
+lib/config.h.in: configure.ac
 {
-    [autoheader] [resolve etc/configure.ac] > [target];
+    [autoheader] [resolve configure.ac] > [target];
 }
 
 

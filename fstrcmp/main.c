@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller
+ * Copyright (C) 2009, 2014 Peter Miller
  * Written by Peter Miller <pmiller@opensource.org.au>
  *
  * This program is free software; you can redistribute it and/or modify
@@ -18,13 +18,13 @@
  */
 
 #include <lib/ac/fcntl.h>
-#include <lib/ac/getopt.h>
+#include <lib/ac/getopt.h> /* getopt_long */
 #include <lib/ac/stdio.h>
 #include <lib/ac/stdlib.h>
 #include <lib/ac/string.h>
 #include <lib/ac/sys/stat.h>
 #include <lib/ac/sys/time.h>
-#include <lib/ac/unistd.h>
+#include <lib/ac/unistd.h> /* getopt */
 
 #include <lib/fstrcmp.h>
 #include <lib/program_name.h>
@@ -410,7 +410,7 @@ main(int argc, char **argv)
         int             c;
 
         c = getopt_long(argc, argv, "AaCcPpSsVWw", options, 0);
-        if (c == EOF)
+        if (c == -1)
             break;
         switch (c)
         {

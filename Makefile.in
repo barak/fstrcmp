@@ -164,7 +164,7 @@ $(datarootdir)/doc/fstrcmp/building.pdf: .mkdir.__datarootdir__doc_fstrcmp \
 	$(INSTALL_DATA) etc/building.pdf $@
 
 etc/readme.pdf: etc/new.0.1.so etc/new.0.2.so etc/new.0.3.so etc/new.0.4.so \
-		etc/new.0.5.so etc/new.0.6.so etc/readme.man \
+		etc/new.0.5.so etc/new.0.6.so etc/new.0.7.so etc/readme.man \
 		man/man1/z_copyright.so
 	$(GROFF) -Tps -s -I. -t -man etc/readme.man > etc/readme.ps
 	ps2pdf etc/readme.ps $@
@@ -176,7 +176,7 @@ $(datarootdir)/doc/fstrcmp/readme.pdf: .mkdir.__datarootdir__doc_fstrcmp \
 
 etc/reference.pdf: etc/building.man etc/new.0.1.so etc/new.0.2.so \
 		etc/new.0.3.so etc/new.0.4.so etc/new.0.5.so etc/new.0.6.so \
-		etc/readme.man etc/ref-toc.so etc/reference.man \
+		etc/new.0.7.so etc/readme.man etc/ref-toc.so etc/reference.man \
 		man/man1/fstrcmp.1 man/man1/fstrcmp_license.1 \
 		man/man1/z_copyright.so man/man3/fmemcmp.3 man/man3/fmemcmpi.3 \
 		man/man3/fstrcasecmp.3 man/man3/fstrcasecmpi.3 \
@@ -507,7 +507,7 @@ lib_obj = lib/ac/string.lo lib/downcase.lo lib/fmemcmp.lo lib/fmemcmpi.lo \
 lib/libfstrcmp.la: $(lib_obj)
 	rm -f $@
 	$(LIBTOOL) --mode=link --tag=CC $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) \
-		-o $@ $(lib_obj) $(LIBS) -rpath $(libdir) -version-info 5:0:5
+		-o $@ $(lib_obj) $(LIBS) -rpath $(libdir) -version-info 6:0:6
 
 #
 # The install of the *.la file automatically causes "$(LIBTOOL) --mode=install"

@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009, 2012 Peter Miller
+ * Copyright (C) 2009, 2012, 2014 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -96,7 +96,7 @@ web-site/%.tar.gz: [source_file_order] [debian-built-files]
     [tar-cmd] --create --file - --dereference
             [resolve [sort [source_file_order]]]
 	    [resolve [debian-built-files]]
-            'debian/libfstrcmp*.install'
+            'debian/libfstrcmp[0-9]*.install'
     | tardy -unu 0 -gnu 0 -una Peter -gna Miller
         -p % -ms 0644 -mc 07022 -now
         [prepost "-rp=" "" [search_list]]

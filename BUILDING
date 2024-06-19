@@ -201,14 +201,14 @@ GETTING HELP
         When reporting problems, please include the version number given by
         the
                 % explain -version
-                explain version 0.6.D001
+                explain version 0.7.D001
                 ...warranty disclaimer...
                 %
         command.  Please do not send this example; run the program for the
         exact version number.
 
 COPYRIGHT
-        fstrcmp version 0.6
+        fstrcmp version 0.7
         Copyright (C) 2009 Peter Miller
         Peter Miller <pmiller@opensource.org.au>
 
