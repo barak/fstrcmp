@@ -25,17 +25,17 @@ HOME PAGE
 
             URL:    http://fstrcmp.sourceforge.net/
             File:   index.html           # the fstrcmp page
-            File:   fstrcmp.0.4.README   # Description, from the tar file
-            File:   fstrcmp.0.4.lsm      # Description, LSM format
-            File:   fstrcmp.0.4.tar.gz   # the complete source
-            File:   fstrcmp.0.4.pdf      # Reference Manual
+            File:   fstrcmp.0.5.README   # Description, from the tar file
+            File:   fstrcmp.0.5.lsm      # Description, LSM format
+            File:   fstrcmp.0.5.tar.gz   # the complete source
+            File:   fstrcmp.0.5.pdf      # Reference Manual
 
 BUILDING FSTRCMP
        Full instructions for building fstrcmp may be found in the BUILDING
        file included in the source distribution.
 
 COPYRIGHT
-       fstrcmp version 0.4
+       fstrcmp version 0.5
        Copyright (C) 2009 Peter Miller
        Peter Miller <pmiller@opensource.org.au>
 
@@ -65,6 +65,9 @@ RELEASE NOTES
        releases.  For excruciating and complete detail, and also credits for
        those of you who have generously sent me suggestions and bug reports,
        see the etc/CHANGES.* files.
+
+   Version 0.5 (2012-Nov-25)
+       * Several Debian packaging errors have been fixed.
 
    Version 0.4 (2011-Oct-06)
        * Several macro warnings issued by lintian(1) have been fixed.

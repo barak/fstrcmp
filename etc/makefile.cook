@@ -1,6 +1,6 @@
 /*
  * fstrcmp - fuzzy string compare library
- * Copyright (C) 2009 Peter Miller
+ * Copyright (C) 2009, 2012 Peter Miller
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -81,16 +81,13 @@ web-site/%.tar.gz: [source_file_order] debian/control
             set clearstat;
     [tar-cmd] --create --file - --dereference
             [resolve [sort [source_file_order]]]
-	    debian/changelog
-	    debian/compat
-	    debian/control
-	    debian/rules
-	    'debian/*.install'
-        | tardy -unu 0 -gnu 0 -una Peter -gna Miller
-            -p % -ms 0644 -mc 07022 -now
-            [prepost "-rp=" "" [search_list]]
-        > web-site/%.tar;
-    gzip -9 -v web-site/%.tar;
+	    debian
+    | tardy -unu 0 -gnu 0 -una Peter -gna Miller
+        -p % -ms 0644 -mc 07022 -now
+        [prepost "-rp=" "" [search_list]]
+        - /* stdin */
+        [target]
+        ;
 }
 
 
@@ -130,10 +127,12 @@ etc/version.so:
     aesub "'.ds Y) ${copyright_years}'" >> [target];
 }
 
+debian/changelog
 debian/control
+debian/fstrcmp-doc.install
 debian/fstrcmp.install
 debian/libfstrcmp-dev.install
-debian/changelog: [source_files]
+debian/rules: [source_files]
     set shallow
 {
     /* This actually makes more files than just debian/control */

@@ -1,12 +1,35 @@
-fstrcmp (0.4.D001-1) unstable; urgency=low
+fstrcmp (0.5.D001-1) unstable; urgency=low
 
   * This change set prepares the fstrcmp project for the next public release.
   * 0.3.D003: Closes: #625080
   * 0.3.D003: Closes: #625331
+  * 0.4.D003: Closes: #694286
   * This is a summary, see earlier changelog entries for details of individual
     bug fixes.
 
- -- Peter Miller <pmiller@opensource.org.au>  Thu, 06 Oct 2011 10:38:38 +1100
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 25 Nov 2012 22:03:41 +1100
+
+fstrcmp (0.4.D003-1) unstable; urgency=low
+
+  * This change set fixes a Debian packagein error, the affects upgrades from
+    squeeze->wheezy.
+  * Closes: #694286
+  * fstrcmp: missing Breaks+Replaces: libfstrcmp-dev (<< 0.4)
+
+ -- Peter Miller <pmiller@opensource.org.au>  Sun, 25 Nov 2012 21:47:10 +1100
+
+fstrcmp (0.4.D002-1) unstable; urgency=low
+
+  * This change set adds ~pm~ to the ppa version numbers, so can see source when
+    installed.	It also fixes a bunch of other problems with the debian pachage.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Tue, 13 Nov 2012 22:30:03 +1100
+
+fstrcmp (0.4.D001-1) unstable; urgency=low
+
+  * This change set prepares the fstrcmp project for the next public release.
+
+ -- Peter Miller <pmiller@opensource.org.au>  Thu, 06 Oct 2011 10:39:17 +1100
 
 fstrcmp (0.3.D005-1) unstable; urgency=low
 

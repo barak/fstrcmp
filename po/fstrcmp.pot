@@ -1,14 +1,14 @@
 # fstrcmp - fuzzy string compare library.
-# Copyright (C) 2011 Peter Miller <pmiller@opensource.org.au>
+# Copyright (C) 2012 Peter Miller <pmiller@opensource.org.au>
 # This file is distributed under the same license as the fstrcmp package.
-# Peter Miller <pmiller@opensource.org.au>, 2011.
+# Peter Miller <pmiller@opensource.org.au>, 2012.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: fstrcmp 0.4.D001\n"
+"Project-Id-Version: fstrcmp 0.5.D001\n"
 "Report-Msgid-Bugs-To: Peter Miller <pmiller@opensource.org.au>\n"
-"POT-Creation-Date: 2011-10-06 10:38+1100\n"
+"POT-Creation-Date: 2012-11-25 22:03+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
