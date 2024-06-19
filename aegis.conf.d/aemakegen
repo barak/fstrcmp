@@ -25,7 +25,7 @@ project_specific =
     },
     {
         name = "aemakegen:version-info";
-        value = "4:0:4";
+        value = "5:0:5";
     },
     {
         name = "aemakegen:debian:copyright";
@@ -49,11 +49,19 @@ project_specific =
     },
     {
         name = "aemakegen:debian:breaks:fstrcmp";
-        value = "libfstrcmp-dev (<< 0.4)";
+        value = "libfstrcmp-dev (<< 0.5)";
     },
     {
         name = "aemakegen:debian:replaces:fstrcmp";
-        value = "libfstrcmp-dev (<< 0.4)";
+        value = "libfstrcmp-dev (<< 0.5)";
+    },
+    {
+        name = "aemakegen:debian:breaks:libfstrcmp-dev";
+        value = "fstrcmp (<< 0.5)";
+    },
+    {
+        name = "aemakegen:debian:replaces:libfstrcmp-dev";
+        value = "fstrcmp (<< 0.5)";
     },
     {
         name = "aemakegen:debian:description:fstrcmp";
@@ -70,7 +78,7 @@ project_specific =
         value = "library of fuzzy string comparison functions";
     },
     {
-        name = "aemakegen:debian:extended-description:libfstrcmp";
+        name = "aemakegen:debian:extended-description:libfstrcmp-dev";
         value =
             "This package provides a library which may be used to make a "
             "variety fuzzy comparisons, on strings and arrays of bytes, "
