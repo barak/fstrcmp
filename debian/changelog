@@ -1,3 +1,18 @@
+fstrcmp (0.7.D001-4) unstable; urgency=medium
+
+  * QA upload.
+
+  * Added d/gbp.conf to describe branch layout.
+  * Updated vcs in d/control to Salsa.
+  * Updated d/gbp.conf to enforce the use of pristine-tar.
+  * Updated Standards-Version from 3.9.3 to 4.7.0.
+  * Use wrap-and-sort -at for debian control files.
+  * Use versioned copyright format URI.
+  * Made d/copyright simpler and more complete.
+  * Flagged binary package fstrcmp-doc using Multi-Arch: foreign.
+
+ -- Petter Reinholdtsen <pere@debian.org>  Thu, 20 Jun 2024 07:31:01 +0200
+
 fstrcmp (0.7.D001-3) unstable; urgency=medium
 
   * QA upload.
