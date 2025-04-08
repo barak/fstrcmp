@@ -1,3 +1,15 @@
+fstrcmp (0.7.D001-5) unstable; urgency=medium
+
+  * Adopt Package (closes: #765334)
+  * Update Standards-Version to 4.7.2
+  * Install library files in /usr/lib/ARCH/ instead of /usr/lib/.
+  * List derived files in source but modified by build in debian/clean
+  * Harden
+  * Expand descriptions, and move to bottom of stanzas
+  * Unnecessary tweaks to debian/watch uscan support file
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Tue, 08 Apr 2025 09:09:28 +0100
+
 fstrcmp (0.7.D001-4) unstable; urgency=medium
 
   * QA upload.

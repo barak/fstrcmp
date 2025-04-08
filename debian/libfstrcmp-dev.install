@@ -1,7 +1,7 @@
 usr/include/fstrcmp.h
-usr/lib/libfstrcmp.a
-usr/lib/libfstrcmp.so
-usr/lib/pkgconfig/fstrcmp.pc usr/lib/${DEB_HOST_MULTIARCH}/pkgconfig/
+usr/lib/*/libfstrcmp.a
+usr/lib/*/libfstrcmp.so
+usr/lib/*/pkgconfig/fstrcmp.pc
 usr/share/man/man3/fmemcmp.3
 usr/share/man/man3/fmemcmpi.3
 usr/share/man/man3/fstrcasecmp.3
