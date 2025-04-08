@@ -1,0 +1,12 @@
+/*.log
+/*.substvars
+/.debhelper/
+/autoreconf.after
+/autoreconf.before
+/debhelper-build-stamp
+/files
+/fstrcmp-doc/
+/fstrcmp/
+/libfstrcmp-dev/
+/libfstrcmp0/
+/tmp/

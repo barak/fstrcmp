@@ -1,0 +1,16 @@
+*.la
+*.lo
+*.o
+.libs/
+.mkdir.__*
+/.bin
+/autom4te.cache/
+/bin/
+/config.log
+/config.status
+/etc/*.pdf
+/lib/config.h
+/libdir/pkgconfig/fstrcmp.pc
+/man/cat*/
+/script/test_prelude.sh
+Makefile
