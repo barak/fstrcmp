@@ -1,3 +1,9 @@
+fstrcmp (0.7.D001-6) unstable; urgency=medium
+
+  * Mark shared library package Multi-Arch: same per multiarch hinter.
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Fri, 30 May 2025 10:46:15 +0100
+
 fstrcmp (0.7.D001-5) unstable; urgency=medium
 
   * Adopt Package (closes: #765334)
