@@ -1,3 +1,2 @@
 version=4
-#https://fstrcmp.sourceforge.net/ fstrcmp-(.+)\.tar\.gz
-https://sf.net/fstrcmp .*@PACKAGE@-?@ANY_VERSION@@ARCHIVE_EXT@
+https://fstrcmp.sourceforge.net @PACKAGE@-?@ANY_VERSION@@ARCHIVE_EXT@
