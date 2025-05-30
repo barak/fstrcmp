@@ -6,10 +6,15 @@
 /.bin
 /autom4te.cache/
 /bin/
+/config.guess
 /config.log
 /config.status
+/config.sub
+/configure
 /etc/*.pdf
+/install-sh
 /lib/config.h
+/lib/config.h.in
 /libdir/pkgconfig/fstrcmp.pc
 /man/cat*/
 /script/test_prelude.sh
