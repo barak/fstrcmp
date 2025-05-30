@@ -2,7 +2,7 @@ Source: fstrcmp
 Section: devel
 Priority: optional
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
-Homepage: http://fstrcmp.sourceforge.net/
+Homepage: https://fstrcmp.sourceforge.net/
 Build-Depends: debhelper-compat (= 13),
                ghostscript,
                groff,
