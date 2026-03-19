@@ -1,2 +1,4 @@
-version=4
-https://fstrcmp.sourceforge.net @PACKAGE@-?@ANY_VERSION@@ARCHIVE_EXT@
+Version: 5
+
+Source: https://fstrcmp.sourceforge.net
+Matching-Pattern: @PACKAGE@-?@ANY_VERSION@@ARCHIVE_EXT@

@@ -2,8 +2,9 @@ fstrcmp (0.7.D001-6) unstable; urgency=medium
 
   * Mark shared library package Multi-Arch: same per multiarch hinter.
   * Tweak debian/watch uscan support file, and update some http:s to https:s.
+  * Update Standards-Version to 4.7.3
 
- -- Barak A. Pearlmutter <bap@debian.org>  Fri, 30 May 2025 10:46:15 +0100
+ -- Barak A. Pearlmutter <bap@debian.org>  Thu, 19 Mar 2026 20:38:17 +0000
 
 fstrcmp (0.7.D001-5) unstable; urgency=medium
 

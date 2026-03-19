@@ -1,6 +1,5 @@
 Source: fstrcmp
 Section: devel
-Priority: optional
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
 Homepage: https://fstrcmp.sourceforge.net/
 Build-Depends: debhelper-compat (= 13),
@@ -8,8 +7,7 @@ Build-Depends: debhelper-compat (= 13),
                groff,
                libtool,
                libtool-bin,
-Standards-Version: 4.7.2
-Rules-Requires-Root: no
+Standards-Version: 4.7.3
 Vcs-Browser: https://salsa.debian.org/debian/fstrcmp
 Vcs-Git: https://salsa.debian.org/debian/fstrcmp.git
 
