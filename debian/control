@@ -2,7 +2,7 @@ Source: fstrcmp
 Section: devel
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
 Homepage: https://fstrcmp.sourceforge.net/
-Build-Depends: debhelper-compat (= 13),
+Build-Depends: debhelper-compat (= 14),
                ghostscript,
                groff,
                libtool,
@@ -14,8 +14,6 @@ Package: fstrcmp
 Architecture: any
 Multi-Arch: foreign
 Depends: libfstrcmp0 (= ${binary:Version}),
-         ${misc:Depends},
-         ${shlibs:Depends},
 Description: fuzzy comparison of strings
  This package provides a command to make fuzzy string comparisons
  using the fstrcmp library, which provides a variety fuzzy
@@ -26,7 +24,6 @@ Package: fstrcmp-doc
 Architecture: all
 Section: doc
 Multi-Arch: foreign
-Depends: ${misc:Depends},
 Description: fuzzy string compare library - documentation
  This package provides documentation for a library which may be used
  to make a variety fuzzy comparisons, on strings and arrays of bytes,
@@ -36,8 +33,6 @@ Package: libfstrcmp0
 Section: libs
 Architecture: any
 Multi-Arch: same
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
 Description: fuzzy string compare library - runtime library
  This package provides the shared runtime library files for a library
  which may be used to make a variety fuzzy comparisons, on strings and
@@ -49,7 +44,6 @@ Section: libdevel
 Architecture: any
 Multi-Arch: same
 Depends: libfstrcmp0 (= ${binary:Version}),
-         ${misc:Depends},
 Description: fuzzy string compare library - development files
  This package provides development files for a library which may be
  used to make a variety fuzzy comparisons, on strings and arrays of

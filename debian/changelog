@@ -1,7 +1,8 @@
 fstrcmp (0.7.D001+ds-1) unstable; urgency=medium
 
-  * Repack upstream tarball without autoconf-derived files, using
-    Files-Excluded in debian/copyright, and drop debian/clean.
+  * Repack upstream tarball without autoconf-derived files and upstream's
+    debian directory, using Files-Excluded in debian/copyright, and drop
+    debian/clean.
   * Stop using libtool-bin, generate libtool during the build instead.
     Thanks to Helmut Grohne for the patch. (Closes: #1122155)
   * New patches:
@@ -23,9 +24,11 @@ fstrcmp (0.7.D001+ds-1) unstable; urgency=medium
   * List copyright holders of lib/diffseq.h in debian/copyright.
   * Add autopkgtest.
   * Tweak debian/watch uscan support file, and update some http:s to https:s.
+  * Update to debhelper compat level 14, and drop substitution variables
+    that it adds by itself.
   * Update Standards-Version to 4.7.4
 
- -- Barak A. Pearlmutter <bap@debian.org>  Fri, 01 Jan 2027 17:13:00 +0000
+ -- Barak A. Pearlmutter <bap@debian.org>  Fri, 01 Jan 2027 17:39:10 +0000
 
 fstrcmp (0.7.D001-5) unstable; urgency=medium
 
