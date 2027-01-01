@@ -1,0 +1,8 @@
+libtool.patch
+autoconf-update.patch
+allocation-failure.patch
+large-input-hang.patch
+empty-strings-identical.patch
+command-locale.patch
+groff-fixes.patch
+manpage-constants.patch

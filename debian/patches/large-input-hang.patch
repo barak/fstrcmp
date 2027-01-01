@@ -1,0 +1,58 @@
+Description: Fix infinite loop on inputs totalling 2 GiB or more
+ The sum of the sizes was stored in an int.  If that came out negative,
+ repeatedly shifting it right would never reach zero.
+Author: Barak A. Pearlmutter <bap@debian.org>
+Forwarded: no
+---
+diff --git a/lib/fmemcmp.c b/lib/fmemcmp.c
+index b8440a7..16f6eb8 100644
+--- a/lib/fmemcmp.c
++++ b/lib/fmemcmp.c
+@@ -93,7 +93,7 @@ double
+ fmemcmp(const void *data1, size_t size1, const void *data2, size_t size2)
+ {
+     struct context  ctxt;
+-    int             i;
++    size_t          i;
+     size_t          fdiag_len;
+ 
+     /*
+diff --git a/lib/fmemcmpi.c b/lib/fmemcmpi.c
+index 7a12c8b..9c2c1f6 100644
+--- a/lib/fmemcmpi.c
++++ b/lib/fmemcmpi.c
+@@ -93,7 +93,7 @@ int
+ fmemcmpi(const void *data1, size_t size1, const void *data2, size_t size2)
+ {
+     struct context  ctxt;
+-    int             i;
++    size_t          i;
+     size_t          fdiag_len;
+     size_t          numerator;
+     size_t          denominator;
+diff --git a/lib/fwcscmp.c b/lib/fwcscmp.c
+index 95e0b10..496f88c 100644
+--- a/lib/fwcscmp.c
++++ b/lib/fwcscmp.c
+@@ -94,7 +94,7 @@ double
+ fwcscmp(const wchar_t *wcs1, const wchar_t *wcs2)
+ {
+     struct context  ctxt;
+-    int             i;
++    size_t          i;
+     size_t          fdiag_len;
+     size_t          size1;
+     size_t          size2;
+diff --git a/lib/fwcscmpi.c b/lib/fwcscmpi.c
+index aa028fd..7344dcd 100644
+--- a/lib/fwcscmpi.c
++++ b/lib/fwcscmpi.c
+@@ -94,7 +94,7 @@ int
+ fwcscmpi(const wchar_t *wcs1, const wchar_t *wcs2)
+ {
+     struct context  ctxt;
+-    int             i;
++    size_t          i;
+     size_t          fdiag_len;
+     size_t          size1;
+     size_t          size2;

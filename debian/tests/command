@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run the installed command.
+set -e
+export LC_ALL=C.UTF-8
+expect() {
+    want=$1
+    shift
+    got=$("$@")
+    if [ "$got" != "$want" ]; then
+        echo "$*: expected $want, got $got"
+        exit 1
+    fi
+}
+expect 0.8889 fstrcmp hell hello
+expect 0.7500 fstrcmp -w café cafe
+expect 10000 fstrcmp -W 日本 日本
+expect restart fstrcmp --select restrat stop start restart

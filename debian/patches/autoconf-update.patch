@@ -1,0 +1,73 @@
+Description: Replace obsolete autoconf macros
+ In particular, the one-argument form of AC_INIT used install-sh, a
+ generated file, as the marker for the source directory.
+Author: Barak A. Pearlmutter <bap@debian.org>
+Forwarded: no
+---
+diff --git a/configure.ac b/configure.ac
+index fef6e1c..67e6f0b 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -16,22 +16,16 @@ dnl!
+ dnl! You should have received a copy of the GNU General Public License
+ dnl! along with this program. If not, see <http://www.gnu.org/licenses/>.
+ dnl!
+-AC_INIT(install-sh)
+-LT_INIT
+-AC_CONFIG_HEADER(lib/config.h)
+-AC_PROG_CC
++AC_INIT([fstrcmp],[0.7.D001])
++AC_CONFIG_SRCDIR([lib/fstrcmp.c])
++AC_CONFIG_HEADERS([lib/config.h])
+ AC_CANONICAL_HOST
+-AC_GNU_SOURCE
++AC_PROG_CC
++AC_USE_SYSTEM_EXTENSIONS
+ AC_PROG_INSTALL
+-AC_PROG_RANLIB
+-AC_CHECK_PROGS(AR, ar)
++LT_INIT
+ 
+-AC_USE_SYSTEM_EXTENSIONS
+ AC_C_CONST
+-AC_MINIX
+-AC_ISC_POSIX
+-AC_OBJEXT
+-AC_EXEEXT
+ 
+ dnl @synopsis AC_ADD_CFLAGS
+ dnl
+@@ -41,11 +35,12 @@ AC_DEFUN([AC_ADD_CFLAGS],
+ [AC_MSG_CHECKING([if $CC accepts $1])
+   ac_add_cflags__old_cflags="$CFLAGS"
+   CFLAGS="$CFLAGS $1"
+-  AC_TRY_LINK([#include <stdio.h>],
+-    [printf("Hello, World!\n"); return 0;],
+-    AC_MSG_RESULT([yes]),
+-    AC_MSG_RESULT([no])
+-    CFLAGS="$ac_add_cflags__old_cflags")
++  AC_LINK_IFELSE(
++    [AC_LANG_PROGRAM([[#include <stdio.h>]],
++      [[printf("Hello, World!\n"); return 0;]])],
++    [AC_MSG_RESULT([yes])],
++    [AC_MSG_RESULT([no])
++    CFLAGS="$ac_add_cflags__old_cflags"])
+ ])
+ 
+ AC_ADD_CFLAGS(-Wall)
+@@ -215,7 +210,7 @@ else
+         The fstrcmp documentation set and manual pages will
+         be formatted and installed if you first install
+         GNU Groff 1.15 or later and then re-run this ./configure script.
+-        Remember to use \`\`rm config.cache'' before you do.
++        Remember to use 'rm config.cache' before you do.
+         Homepage: http://www.gnu.org/software/groff/])
+   OK=no
+   if apt-get --version > /dev/null 2> /dev/null; then
+@@ -287,4 +282,5 @@ AH_BOTTOM([
+ 
+ #endif /* LIB_CONFIG_H */])
+ 
+-AC_OUTPUT(Makefile)
++AC_CONFIG_FILES([Makefile])
++AC_OUTPUT

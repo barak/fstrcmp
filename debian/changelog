@@ -1,10 +1,31 @@
-fstrcmp (0.7.D001-6) unstable; urgency=medium
+fstrcmp (0.7.D001+ds-1) unstable; urgency=medium
 
+  * Repack upstream tarball without autoconf-derived files, using
+    Files-Excluded in debian/copyright, and drop debian/clean.
+  * Stop using libtool-bin, generate libtool during the build instead.
+    Thanks to Helmut Grohne for the patch. (Closes: #1122155)
+  * New patches:
+    - autoconf-update.patch: replace obsolete autoconf macros
+    - allocation-failure.patch: recover from failed memory allocation
+    - large-input-hang.patch: fix infinite loop on inputs of 2 GiB or more
+    - empty-strings-identical.patch: integer comparison functions return
+      FSTRCMPI_IDENTICAL when both inputs are empty
+    - command-locale.patch: make fstrcmp -w and -W work on non-ASCII text
+    - groff-fixes.patch: fix groff errors in man page and PDF manuals
+    - manpage-constants.patch: name the right constants in man pages
+  * debian/rules: let debhelper run configure, so that the default linker
+    hardening flags are no longer overridden.
   * Mark shared library package Multi-Arch: same per multiarch hinter.
+  * Mark fstrcmp Multi-Arch: foreign and libfstrcmp-dev Multi-Arch: same.
+  * Make fstrcmp depend on the same version of libfstrcmp0, as it uses
+    functions not declared in the public header.
+  * Drop Breaks and Replaces on versions before 0.5.
+  * List copyright holders of lib/diffseq.h in debian/copyright.
+  * Add autopkgtest.
   * Tweak debian/watch uscan support file, and update some http:s to https:s.
-  * Update Standards-Version to 4.7.3
+  * Update Standards-Version to 4.7.4
 
- -- Barak A. Pearlmutter <bap@debian.org>  Thu, 19 Mar 2026 20:38:17 +0000
+ -- Barak A. Pearlmutter <bap@debian.org>  Fri, 01 Jan 2027 17:13:00 +0000
 
 fstrcmp (0.7.D001-5) unstable; urgency=medium
 

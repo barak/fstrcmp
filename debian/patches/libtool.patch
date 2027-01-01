@@ -1,0 +1,80 @@
+Description: Generate libtool with LT_INIT instead of using the system one
+ The libtool script belongs to the libtool-bin package, which is going
+ away and which breaks cross compilation.  Generate one during configure,
+ and remove it again in distclean.
+Author: Helmut Grohne <helmut@subdivi.de>
+Bug-Debian: https://bugs.debian.org/1122155
+Forwarded: no
+---
+diff --git a/Makefile.in b/Makefile.in
+index f8cb3c6..1d4e4c2 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -114,6 +114,9 @@ libdir = $(DESTDIR)@libdir@
+ #
+ includedir = $(DESTDIR)@includedir@
+ 
++# Used inside LIBTOOL interpolation. We do not support out-of-tree builds.
++top_builddir = .
++
+ #
+ # The name of the GNU Libtool command.
+ #
+@@ -651,7 +654,7 @@ clean-obj:
+ distclean: clean distclean-directories distclean-files
+ 
+ distclean-files:
+-	rm -f Makefile config.cache config.log config.status lib/config.h
++	rm -f Makefile config.cache config.log config.status lib/config.h libtool
+ 	rm -f libdir/pkgconfig/fstrcmp.pc script/test_prelude.sh
+ 
+ distclean-directories:
+diff --git a/configure.ac b/configure.ac
+index 3e9f116..fef6e1c 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -17,6 +17,7 @@ dnl! You should have received a copy of the GNU General Public License
+ dnl! along with this program. If not, see <http://www.gnu.org/licenses/>.
+ dnl!
+ AC_INIT(install-sh)
++LT_INIT
+ AC_CONFIG_HEADER(lib/config.h)
+ AC_PROG_CC
+ AC_CANONICAL_HOST
+@@ -53,36 +54,6 @@ AC_ADD_CFLAGS(-Wshadow)
+ dnl! AC_ADD_CFLAGS(-Werror)
+ dnl! AC_ADD_CFLAGS([-Wl,--as-needed])
+ 
+-AC_CHECK_PROGS(LIBTOOL, libtool)
+-
+-if test -z "$LIBTOOL"
+-then
+-  AC_MSG_RESULT([
+-        You must have GNU Libtool installed to build fstrcmp.
+-        Homepage: http://www.gnu.org/software/libtool/])
+-  OK=no
+-  if apt-get --version > /dev/null 2> /dev/null; then
+-    AC_MSG_RESULT([
+-        The following command may be used to install it:
+-        sudo apt-get install libtool
+-    ])
+-    OK=yes
+-  fi
+-  if yum --version > /dev/null 2> /dev/null; then
+-    AC_MSG_RESULT([
+-        The following command may be used to install it:
+-        sudo yum install libtool
+-    ])
+-    OK=yes
+-  fi
+-  if test "$OK" != "yes"; then
+-    AC_MSG_RESULT([
+-        If you are using a package based install, you will need the
+-        libtool package.
+-    ])
+-  fi
+-  exit 1
+-fi
+ 
+ AC_CHECK_PROGS(GROFF, groff roff)
+ AC_CHECK_PROGS(SOELIM, gsoelim soelim)

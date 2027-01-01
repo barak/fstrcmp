@@ -1,0 +1,6 @@
+Tests: library
+Depends: gcc, libc6-dev, libfstrcmp-dev, pkgconf
+Restrictions: allow-stderr
+
+Tests: command
+Depends: fstrcmp

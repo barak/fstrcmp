@@ -6,18 +6,16 @@ Build-Depends: debhelper-compat (= 13),
                ghostscript,
                groff,
                libtool,
-               libtool-bin,
-Standards-Version: 4.7.3
+Standards-Version: 4.7.4
 Vcs-Browser: https://salsa.debian.org/debian/fstrcmp
 Vcs-Git: https://salsa.debian.org/debian/fstrcmp.git
 
 Package: fstrcmp
 Architecture: any
-Depends: libfstrcmp0,
+Multi-Arch: foreign
+Depends: libfstrcmp0 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends},
-Breaks: libfstrcmp-dev (<< 0.5),
-Replaces: libfstrcmp-dev (<< 0.5),
 Description: fuzzy comparison of strings
  This package provides a command to make fuzzy string comparisons
  using the fstrcmp library, which provides a variety fuzzy
@@ -49,10 +47,9 @@ Description: fuzzy string compare library - runtime library
 Package: libfstrcmp-dev
 Section: libdevel
 Architecture: any
+Multi-Arch: same
 Depends: libfstrcmp0 (= ${binary:Version}),
          ${misc:Depends},
-Breaks: fstrcmp (<< 0.5),
-Replaces: fstrcmp (<< 0.5),
 Description: fuzzy string compare library - development files
  This package provides development files for a library which may be
  used to make a variety fuzzy comparisons, on strings and arrays of

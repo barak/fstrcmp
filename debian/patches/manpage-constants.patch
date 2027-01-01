@@ -1,0 +1,56 @@
+Description: Name the right constants in the integer function man pages
+ Some used the FSTRCMP_ constants in place of the FSTRCMPI_ ones.
+Author: Barak A. Pearlmutter <bap@debian.org>
+Forwarded: no
+---
+diff --git a/man/man3/fmemcmpi.3 b/man/man3/fmemcmpi.3
+index c9e23c9..835c92c 100644
+--- a/man/man3/fmemcmpi.3
++++ b/man/man3/fmemcmpi.3
+@@ -45,7 +45,7 @@ The \f[B]fmemcmpi\fP function returns an \f[B]int\fP value between
+ 0 and FSTRCMPI_IDENTICAL.  A value of 0 means the memory areas are
+ utterly un\[hy]alike.  A value of FSTRCMPI_IDENTICAL means the memory areas are
+ identical.  A value of more than FSTRCMPI_THRESHOLD (it lies between 0.0
+-and FSTRCMP_IDENTICAL) would be considered "similar" by most people.
++and FSTRCMPI_IDENTICAL) would be considered "similar" by most people.
+ .PP
+ A value of FSTRCMPI_ERROR (always negative) indicates a \f[I]malloc\fP(3)
+ failure.
+diff --git a/man/man3/fstrcasecmpi.3 b/man/man3/fstrcasecmpi.3
+index 69efc70..0a8df01 100644
+--- a/man/man3/fstrcasecmpi.3
++++ b/man/man3/fstrcasecmpi.3
+@@ -26,11 +26,11 @@ fstrcasecmpi \- fuzzy comparison of two strings ignoring case
+ .SH SYNOPSIS
+ #include <fstrcmp.h>
+ .sp 0.3
+-#define FSTRCMP_IDENTICAL
++#define FSTRCMPI_IDENTICAL
+ .br
+-#define FSTRCMP_THRESHOLD
++#define FSTRCMPI_THRESHOLD
+ .br
+-#define FSTRCMP_ERROR
++#define FSTRCMPI_ERROR
+ .sp 0.3
+ int fstrcasecmpi(const char *string1, const char *string2);
+ .SH DESCRIPTION
+diff --git a/man/man3/fstrcolli.3 b/man/man3/fstrcolli.3
+index 8eab91b..d35ddcf 100644
+--- a/man/man3/fstrcolli.3
++++ b/man/man3/fstrcolli.3
+@@ -26,11 +26,11 @@ fstrcolli \- fuzzy comparison of two strings using the current locale
+ .SH SYNOPSIS
+ #include <fstrcmp.h>
+ .sp 0.3
+-#define FSTRCMP_IDENTICAL
++#define FSTRCMPI_IDENTICAL
+ .br
+-#define FSTRCMP_THRESHOLD
++#define FSTRCMPI_THRESHOLD
+ .br
+-#define FSTRCMP_ERROR
++#define FSTRCMPI_ERROR
+ .sp 0.3
+ int fstrcolli(const char *string1, const char *string2);
+ .SH DESCRIPTION

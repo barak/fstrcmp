@@ -1,0 +1,36 @@
+Description: Use the locale's character encoding in the fstrcmp command
+ Without a call to setlocale, "fstrcmp -w" and "fstrcmp -W" failed on any
+ string with non-ASCII characters.  Also avoid leaving a pointer
+ uninitialized when reading an empty file.
+Author: Barak A. Pearlmutter <bap@debian.org>
+Forwarded: no
+---
+diff --git a/fstrcmp/main.c b/fstrcmp/main.c
+index 95a97e2..140c22a 100644
+--- a/fstrcmp/main.c
++++ b/fstrcmp/main.c
+@@ -25,6 +25,7 @@
+ #include <lib/ac/sys/stat.h>
+ #include <lib/ac/sys/time.h>
+ #include <lib/ac/unistd.h> /* getopt */
++#include <locale.h>
+ 
+ #include <lib/fstrcmp.h>
+ #include <lib/program_name.h>
+@@ -177,7 +178,7 @@ read_whole_file(const char *filename, void **data, size_t *size)
+     *size = st.st_size;
+     if (st.st_size == 0)
+     {
+-        data = NULL;
++        *data = NULL;
+         return;
+     }
+ #ifdef HAVE_MMAP
+@@ -404,6 +405,7 @@ main(int argc, char **argv)
+     action_t action;
+ 
+     action = pair;
++    setlocale(LC_CTYPE, "");
+     fstrcmp_program_name_set(argv[0]);
+     for (;;)
+     {

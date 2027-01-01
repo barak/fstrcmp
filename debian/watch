@@ -2,3 +2,5 @@ Version: 5
 
 Source: https://fstrcmp.sourceforge.net
 Matching-Pattern: @PACKAGE@-?@ANY_VERSION@@ARCHIVE_EXT@
+Repacksuffix: +ds
+Dversion-Mangle: auto
