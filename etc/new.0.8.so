@@ -1,0 +1,44 @@
+.\"
+.\" fstrcmp - fuzzy string compare library
+.\" Copyright (C) 2027 Barak A. Pearlmutter
+.\"
+.\" This program is free software; you can redistribute it and/or modify it
+.\" under the terms of the GNU General Public License as published by the Free
+.\" Software Foundation; either version 3 of the License, or (at your option)
+.\" any later version.
+.\"
+.\" This program is distributed in the hope that it will be useful, but
+.\" WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+.\" or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+.\" for more details.
+.\"
+.\" You should have received a copy of the GNU General Public License along
+.\" with this program. If not, see <http://www.gnu.org/licenses/>.
+.\"
+.ne 2i
+.SS Version 0.8 (2027\[hy]Jan\[hy]02)
+.TP 2n
+\(bu
+Development has moved to https://github.com/barak/fstrcmp
+.TP 2n
+\(bu
+The build system now uses Automake, with libtool generated while
+configuring.
+This allows cross compilation and building in a separate directory.
+The PDF manuals are optional, and need only GNU Groff.
+.TP 2n
+\(bu
+Support for systems that predate ANSI C and POSIX has been removed.
+.TP 2n
+\(bu
+The \f[I]fstrcmp -w\fP and \f[I]-W\fP options now use the character encoding
+of the locale, so they work on text that is not ASCII.
+.TP 2n
+\(bu
+The functions which return an integer now return FSTRCMPI_IDENTICAL,
+rather than 1, when both inputs are empty.
+.TP 2n
+\(bu
+Comparing inputs with a total size of 2 GiB or more no longer loops
+forever, and failure to allocate memory no longer breaks later
+comparisons.

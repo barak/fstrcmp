@@ -1,4 +1,4 @@
-AC_INIT([fstrcmp], [0.7.D001], [https://github.com/barak/fstrcmp/issues], [], [https://github.com/barak/fstrcmp])
+AC_INIT([fstrcmp], [0.8], [https://github.com/barak/fstrcmp/issues], [], [https://github.com/barak/fstrcmp])
 AC_CONFIG_SRCDIR([lib/fstrcmp.c])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])
