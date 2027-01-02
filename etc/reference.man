@@ -25,11 +25,11 @@
 .\"
 .pn -1 \" the first (unnumbered) is -1, second is 0,
 .\"       the third is 1, just like I wanted.  Sheesh!
-.so etc/ref-toc.so \"from the etc directory
-.so etc/version.so \"from the etc directory
+.so etc/ref-toc.so
+.so etc/version.so
 .if n .ftr CB B
 .if n .ftr CI I
-.if n .ftr CW R
+.if n .ftr CR R
 .if n .ftr C  R
 .\" ---------------------------------------------------------------------------
 .\" enable the .XX macro
