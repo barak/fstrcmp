@@ -89,7 +89,7 @@ double
 fmemcmp(const void *data1, size_t size1, const void *data2, size_t size2)
 {
     struct context  ctxt;
-    int             i;
+    size_t          i;
     size_t          fdiag_len;
 
     /*

@@ -90,7 +90,7 @@ double
 fwcscmp(const wchar_t *wcs1, const wchar_t *wcs2)
 {
     struct context  ctxt;
-    int             i;
+    size_t          i;
     size_t          fdiag_len;
     size_t          size1;
     size_t          size2;
