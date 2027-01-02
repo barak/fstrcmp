@@ -36,7 +36,7 @@ TESTS = \
 	test/00/t0001a.sh test/00/t0002a.sh test/00/t0003a.sh \
 	test/00/t0004a.sh test/00/t0005a.sh test/00/t0006a.sh \
 	test/00/t0007a.sh test/00/t0008a.sh test/00/t0009a.sh \
-	test/00/t0010a.sh test/00/t0011a.sh
+	test/00/t0010a.sh test/00/t0011a.sh test/00/t0012a.sh
 
 # Man pages: expand .so requests, and remove the line numbers that soelim
 # adds and the .XX index entries, which are only for the reference manual.

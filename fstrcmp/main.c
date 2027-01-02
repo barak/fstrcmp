@@ -19,6 +19,7 @@
 
 #include <fcntl.h>
 #include <getopt.h> /* getopt_long */
+#include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -177,7 +178,7 @@ read_whole_file(const char *filename, void **data, size_t *size)
     *size = st.st_size;
     if (st.st_size == 0)
     {
-        data = NULL;
+        *data = NULL;
         return;
     }
     *data = malloc(st.st_size);
@@ -387,6 +388,7 @@ main(int argc, char **argv)
     action_t action;
 
     action = pair;
+    setlocale(LC_CTYPE, "");
     fstrcmp_program_name_set(argv[0]);
     for (;;)
     {
