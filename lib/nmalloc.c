@@ -27,6 +27,8 @@ fstrcmp_nmalloc(size_t nmemb, size_t size)
 {
     size_t          n;
 
+    if (size != 0 && nmemb > (size_t)-1 / size)
+        return NULL;
     n = nmemb * size;
     if (n == 0)
         n = 1;

@@ -134,7 +134,10 @@ fmemcmp(const void *data1, size_t size1, const void *data2, size_t size2)
             free(buffer);
         buffer = (OFFSET_T *)fstrcmp_nmalloc(bufmax, 2 * sizeof(OFFSET_T));
         if (!buffer)
+        {
+            bufmax = 0;
             return FSTRCMP_ERROR;
+        }
     }
     ctxt.fdiag = buffer + size2 + 1;
     ctxt.bdiag = ctxt.fdiag + fdiag_len;

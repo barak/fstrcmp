@@ -33,6 +33,8 @@ fstrcmp_downcase(const char *in)
 
     len = strlen(in) + 1;
     result = malloc(len);
+    if (!result)
+        return NULL;
     out = result;
     for (;;)
     {
