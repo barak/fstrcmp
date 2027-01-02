@@ -20,4 +20,5 @@
 /Makefile.in
 /man/*.[13]
 *.o
+/test/threads
 *.trs

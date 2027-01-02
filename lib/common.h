@@ -72,18 +72,6 @@
 
 
 /*
- * Because fstrcmp is typically called multiple times, attempt to
- * minimize the number of memory allocations performed.  Thus, let a
- * call reuse the memory already allocated by the previous call, if
- * it is sufficient.
- *
- * This isn't thread safe.
- */
-static ssize_t *buffer;
-static size_t bufmax;
-
-
-/*
  * Count the elements that the two vectors have in common, including both
  * copies, so that the result is size1 + size2 if they are identical.
  * Return 0 on success, or -1 if there is not enough memory.
@@ -102,6 +90,7 @@ count_common(const void *data1, size_t size1, const void *data2, size_t size2,
     struct context  ctxt;
     size_t          i;
     size_t          fdiag_len;
+    ssize_t         *buffer;
 
     *common = 0;
     if (size1 == 0 || size2 == 0)
@@ -121,24 +110,9 @@ count_common(const void *data1, size_t size1, const void *data2, size_t size2,
      * Allocate memory for fdiag and bdiag.
      */
     fdiag_len = size1 + size2 + 3;
-    if (fdiag_len > bufmax)
-    {
-        /* Need more memory.  */
-        bufmax = 2 * bufmax;
-        if (fdiag_len > bufmax)
-            bufmax = fdiag_len;
-        /*
-         * Calling realloc() would be a waste: buffer's contents do not
-         * need to be preserved.
-         */
-        free(buffer);
-        buffer = fstrcmp_nmalloc(bufmax, 2 * sizeof(*buffer));
-        if (!buffer)
-        {
-            bufmax = 0;
-            return -1;
-        }
-    }
+    buffer = fstrcmp_nmalloc(fdiag_len, 2 * sizeof(*buffer));
+    if (!buffer)
+        return -1;
     ctxt.fdiag = buffer + size2 + 1;
     ctxt.bdiag = ctxt.fdiag + fdiag_len;
 
@@ -149,6 +123,7 @@ count_common(const void *data1, size_t size1, const void *data2, size_t size2,
     ctxt.yvec = data2;
     ctxt.edit_count = 0;
     compareseq(0, size1, 0, size2, 0, &ctxt);
+    free(buffer);
     *common = size1 + size2 - ctxt.edit_count;
     return 0;
 }

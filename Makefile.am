@@ -30,11 +30,17 @@ SH_LOG_COMPILER = $(SHELL)
 AM_TESTS_ENVIRONMENT = \
 	PATH='$(abs_top_builddir)/fstrcmp:$(abs_top_srcdir)/test':"$$PATH"; \
 	export PATH;
-TESTS = \
+test_scripts = \
 	test/00/t0001a.sh test/00/t0002a.sh test/00/t0003a.sh \
 	test/00/t0004a.sh test/00/t0005a.sh test/00/t0006a.sh \
 	test/00/t0007a.sh test/00/t0008a.sh test/00/t0009a.sh \
 	test/00/t0010a.sh test/00/t0011a.sh test/00/t0012a.sh
+TESTS = $(test_scripts) test/threads
+
+check_PROGRAMS = test/threads
+test_threads_CFLAGS = $(AM_CFLAGS) -pthread
+test_threads_LDFLAGS = -pthread
+test_threads_LDADD = lib/libfstrcmp.la
 
 # Man pages: expand .so requests, and remove the line numbers that soelim
 # adds and the .XX index entries, which are only for the reference manual.
@@ -75,5 +81,5 @@ SUFFIXES = .man .pdf
 	$(GROFF) -Tpdf -s -t -man -I . -I $(srcdir) $< >$@
 
 CLEANFILES = $(man_MANS) $(pdfs)
-EXTRA_DIST = LICENSE README.md test/test_prelude $(TESTS) $(man_sources) \
+EXTRA_DIST = LICENSE README.md test/test_prelude $(test_scripts) $(man_sources) \
 	$(pdf_sources)

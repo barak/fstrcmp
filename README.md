@@ -20,7 +20,7 @@ if (fstrcmp(word, candidate) > FSTRCMP_THRESHOLD)
 
 Results run from 0.0, for nothing in common, to 1.0, for identical.
 See the `fstrcmp(1)` and `fstrcmp(3)` man pages for details.  The library
-keeps its working memory in static buffers, so it is not thread-safe.
+functions may be called from several threads at once.
 
 ## Building
 
