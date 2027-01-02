@@ -77,5 +77,5 @@ SUFFIXES = .man .pdf
 	$(GROFF) -Tpdf -s -t -man -I . -I $(srcdir) $< >$@
 
 CLEANFILES = $(man_MANS) $(pdfs)
-EXTRA_DIST = BUILDING LICENSE test/test_prelude $(TESTS) $(man_sources) \
+EXTRA_DIST = LICENSE README.md test/test_prelude $(TESTS) $(man_sources) \
 	$(pdf_sources)
