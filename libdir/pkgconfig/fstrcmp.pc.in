@@ -1,15 +1,12 @@
 prefix=@prefix@
 exec_prefix=@exec_prefix@
-bindir=@bindir@
 libdir=@libdir@
-mandir=@mandir@
-datarootdir=@datarootdir@
 includedir=@includedir@
 
 Name: fstrcmp
 Description: fuzzy string compare library
-Version: 0.7.D001
-URL: http://fstrcmp.sourceforge.net/
+Version: @PACKAGE_VERSION@
+URL: @PACKAGE_URL@
 Libs: -L${libdir} -lfstrcmp
 Libs.private: @LIBS@
 Cflags: -I${includedir}
