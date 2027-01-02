@@ -1,4 +1,6 @@
 .br
+.so etc/new.1.0.so
+.br
 .so etc/new.0.8.so
 .br
 .so etc/new.0.7.so

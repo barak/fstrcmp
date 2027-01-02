@@ -8,7 +8,7 @@ include_HEADERS = lib/fstrcmp.h
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = libdir/pkgconfig/fstrcmp.pc
 
-lib_libfstrcmp_la_LDFLAGS = -version-info 6:1:6
+lib_libfstrcmp_la_LDFLAGS = -version-info 6:2:6
 lib_libfstrcmp_la_SOURCES = \
 	lib/common.h lib/diffseq.h lib/downcase.c lib/downcase.h \
 	lib/fmemcmp.c lib/fstrcasecmp.c lib/fstrcasecmpi.c lib/fstrcmp.c \
@@ -66,7 +66,7 @@ pdfs = etc/building.pdf etc/readme.pdf etc/reference.pdf
 pdf_sources = \
 	etc/building.man etc/readme.man etc/reference.man etc/new.so \
 	etc/new.0.1.so etc/new.0.2.so etc/new.0.3.so etc/new.0.4.so \
-	etc/new.0.5.so etc/new.0.6.so etc/new.0.7.so etc/new.0.8.so etc/ref-parts.so \
+	etc/new.0.5.so etc/new.0.6.so etc/new.0.7.so etc/new.0.8.so etc/new.1.0.so etc/ref-parts.so \
 	etc/ref-toc.so
 
 if BUILD_PDF
