@@ -23,18 +23,17 @@
  */
 
 #include <lib/version.h>
-#include <lib/patchlevel.h>
 
 
 const char *
 fstrcmp_version(void)
 {
-    return PATCHLEVEL;
+    return PACKAGE_VERSION;
 }
 
 
 const char *
 fstrcmp_copyright_years(void)
 {
-    return COPYRIGHT_YEARS;
+    return "2009, 2011, 2012, 2014";
 }

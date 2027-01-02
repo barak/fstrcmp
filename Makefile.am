@@ -15,7 +15,7 @@ lib_libfstrcmp_la_SOURCES = \
 	lib/fstrcmpi.c lib/fstrcoll.c lib/fstrcolli.c lib/fwcscmp.c \
 	lib/fwcscmpi.c lib/mbs_to_wcs.c \
 	lib/mbs_to_wcs.h lib/minmax.h lib/nmalloc.c lib/nmalloc.h \
-	lib/patchlevel.h lib/program_name.c lib/program_name.h \
+	lib/program_name.c lib/program_name.h \
 	lib/version.c lib/version.h lib/version_print.c \
 	lib/version_print.h
 
@@ -50,11 +50,11 @@ man_sources = \
 	man/man1/z_copyright.so man/man3/fmemcmp.3 man/man3/fmemcmpi.3 \
 	man/man3/fstrcasecmp.3 man/man3/fstrcasecmpi.3 man/man3/fstrcmp.3 \
 	man/man3/fstrcmpi.3 man/man3/fstrcoll.3 man/man3/fstrcolli.3 \
-	man/man3/fwcscmp.3 man/man3/fwcscmpi.3 etc/version.so
+	man/man3/fwcscmp.3 man/man3/fwcscmpi.3
 
-$(man_MANS): $(man_sources)
+$(man_MANS): $(man_sources) etc/version.so
 	$(AM_V_GEN)$(MKDIR_P) man && \
-	$(SOELIM) -I $(srcdir) $(srcdir)/man/man?/$(@F) | sed '/^[.]XX /d; /^[.]lf /d' >$@
+	$(SOELIM) -I . -I $(srcdir) $(srcdir)/man/man?/$(@F) | sed '/^[.]XX /d; /^[.]lf /d' >$@
 
 # PDF manuals
 
@@ -69,12 +69,12 @@ if BUILD_PDF
 doc_DATA = $(pdfs)
 endif
 
-$(pdfs): $(man_sources) $(pdf_sources)
+$(pdfs): $(man_sources) $(pdf_sources) etc/version.so
 
 SUFFIXES = .man .pdf
 .man.pdf:
 	$(AM_V_GEN)$(MKDIR_P) $(@D) && \
-	$(GROFF) -Tpdf -s -t -man -I $(srcdir) $< >$@
+	$(GROFF) -Tpdf -s -t -man -I . -I $(srcdir) $< >$@
 
 CLEANFILES = $(man_MANS) $(pdfs)
 EXTRA_DIST = BUILDING LICENSE test/test_prelude $(TESTS) $(man_sources) \

@@ -27,5 +27,5 @@ AS_IF([test "$enable_pdf" != no],
     [enable_pdf=no])])
 AM_CONDITIONAL([BUILD_PDF], [test "$enable_pdf" = yes])
 
-AC_CONFIG_FILES([Makefile libdir/pkgconfig/fstrcmp.pc])
+AC_CONFIG_FILES([Makefile etc/version.so libdir/pkgconfig/fstrcmp.pc])
 AC_OUTPUT
