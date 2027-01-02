@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/stdlib.h>
-#include <lib/ac/string.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include <lib/mbs_to_wcs.h>
 

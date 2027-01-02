@@ -17,7 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/stdlib.h>
+#include <stdlib.h>
 
 #include <lib/downcase.h>
 #include <lib/fstrcmp.h>

@@ -20,7 +20,7 @@
 #ifndef LIB_NMALLOC_H
 #define LIB_NMALLOC_H
 
-#include <lib/ac/stddef.h>
+#include <stddef.h>
 
 void *fstrcmp_nmalloc(size_t nmemb, size_t msize);
 

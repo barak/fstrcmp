@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/string.h>
+#include <string.h>
 
 #include <lib/fstrcmp.h>
 

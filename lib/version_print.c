@@ -17,7 +17,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/stdio.h>
+#include <stdio.h>
 
 #include <lib/version.h>
 #include <lib/version_print.h>

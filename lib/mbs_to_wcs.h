@@ -20,7 +20,7 @@
 #ifndef LIB_MBS_TO_WCS_H
 #define LIB_MBS_TO_WCS_H
 
-#include <lib/ac/stddef.h>
+#include <stddef.h>
 
 /**
   * The fstrcmp_mbs_to_wcs function may be used to create a new

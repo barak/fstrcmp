@@ -17,10 +17,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/assert.h>
-#include <lib/ac/stdlib.h>
-#include <lib/ac/string.h>
-#include <lib/ac/unistd.h>
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 
 #include <lib/program_name.h>
 

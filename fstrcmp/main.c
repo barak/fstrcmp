@@ -17,14 +17,14 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/fcntl.h>
-#include <lib/ac/getopt.h> /* getopt_long */
-#include <lib/ac/stdio.h>
-#include <lib/ac/stdlib.h>
-#include <lib/ac/string.h>
-#include <lib/ac/sys/stat.h>
-#include <lib/ac/sys/time.h>
-#include <lib/ac/unistd.h> /* getopt */
+#include <fcntl.h>
+#include <getopt.h> /* getopt_long */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <sys/time.h>
+#include <unistd.h> /* getopt */
 
 #include <lib/fstrcmp.h>
 #include <lib/program_name.h>
@@ -180,23 +180,6 @@ read_whole_file(const char *filename, void **data, size_t *size)
         data = NULL;
         return;
     }
-#ifdef HAVE_MMAP
-    *data =
-        mmap
-        (
-            NULL,        /* address hint */
-            st.st_size,  /* length */
-            PROT_READ,   /* prot */
-            MAP_PRIVATE, /* flags */
-            fd,
-            0            /* offset */
-        );
-    if (addr)
-    {
-        close(fd);
-        return;
-    }
-#endif
     *data = malloc(st.st_size);
     if (!*data)
     {

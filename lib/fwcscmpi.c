@@ -46,18 +46,14 @@
 
 #include <lib/fstrcmp.h>
 
-#include <lib/ac/string.h>
-#include <lib/ac/stdio.h>
-#include <lib/ac/stdlib.h>
-#include <lib/ac/wchar.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <wchar.h>
 #include <limits.h>
 
 #include <lib/minmax.h>
 #include <lib/nmalloc.h>
-
-#ifndef uintptr_t
-# define uintptr_t unsigned long
-#endif
 
 
 #define ELEMENT wchar_t

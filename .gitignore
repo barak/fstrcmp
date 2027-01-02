@@ -16,10 +16,6 @@
 /configure~
 /etc/*.pdf
 /fstrcmp/fstrcmp
-/lib/config.h
-/lib/config.h.in
-/lib/config.h.in~
-/lib/stamp-h1
 /libdir/pkgconfig/fstrcmp.pc
 /libtool
 /m4/

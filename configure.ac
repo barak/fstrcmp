@@ -2,16 +2,12 @@ AC_INIT([fstrcmp], [0.7.D001], [https://github.com/barak/fstrcmp/issues], [], [h
 AC_CONFIG_SRCDIR([lib/fstrcmp.c])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIRS([m4])
-AC_CONFIG_HEADERS([lib/config.h])
 AM_INIT_AUTOMAKE([1.14 foreign subdir-objects])
 
 AC_PROG_CC
 AC_USE_SYSTEM_EXTENSIONS
 AM_PROG_AR
 LT_INIT
-
-AC_CHECK_HEADERS([fcntl.h getopt.h stddef.h sys/time.h wchar.h])
-AC_CHECK_FUNCS([strerror])
 
 AS_IF([test "$GCC" = yes], [WARN_CFLAGS="-Wall -Wextra -Wshadow"])
 AC_SUBST([WARN_CFLAGS])

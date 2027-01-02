@@ -17,9 +17,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <lib/ac/ctype.h>
-#include <lib/ac/stdlib.h>
-#include <lib/ac/string.h>
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include <lib/downcase.h>
 
