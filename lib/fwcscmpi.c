@@ -109,9 +109,9 @@ fwcscmpi(const wchar_t *wcs1, const wchar_t *wcs2)
     size1 = wcslen(wcs1);
     size2 = wcslen(wcs2);
     if (size1 == 0 && size2 == 0)
-        return 1.0;
+        return FSTRCMPI_IDENTICAL;
     if (size1 == 0 || size2 == 0)
-        return 0.0;
+        return 0;
 
     /*
      * Set TOO_EXPENSIVE to be approximate square root of input size,

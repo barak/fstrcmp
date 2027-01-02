@@ -104,9 +104,9 @@ fmemcmpi(const void *data1, size_t size1, const void *data2, size_t size2)
      * short-circuit obvious comparisons
      */
     if (size1 == 0 && size2 == 0)
-        return 1.0;
+        return FSTRCMPI_IDENTICAL;
     if (size1 == 0 || size2 == 0)
-        return 0.0;
+        return 0;
 
     /*
      * Set TOO_EXPENSIVE to be approximate square root of input size,
