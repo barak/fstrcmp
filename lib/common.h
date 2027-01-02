@@ -44,28 +44,26 @@
  * inputs with many differences.
  */
 
-#include <lib/fstrcmp.h>
+/*
+ * This is the implementation of the comparison functions.  Before
+ * including this file, define ELEMENT as the type of the elements being
+ * compared.
+ */
 
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <wchar.h>
+#include <sys/types.h>
 #include <limits.h>
+#include <stdlib.h>
 
 #include <lib/minmax.h>
 #include <lib/nmalloc.h>
 
-
-#define ELEMENT wchar_t
 #define EQUAL(x,y) ((x) == (y))
-#define OFFSET_T ssize_t
-#define OFFSET OFFSET_T
+#define OFFSET ssize_t
 #define EXTRA_CONTEXT_FIELDS \
   /* The number of elements inserted or deleted. */ \
-  size_t xvec_edit_count; \
-  size_t yvec_edit_count;
-#define NOTE_DELETE(ctxt, xoff) ctxt->xvec_edit_count++
-#define NOTE_INSERT(ctxt, yoff) ctxt->yvec_edit_count++
+  size_t edit_count;
+#define NOTE_DELETE(ctxt, xoff) ctxt->edit_count++
+#define NOTE_INSERT(ctxt, yoff) ctxt->edit_count++
 /*
  * We don't need USE_HEURISTIC, since it is unlikely in typical uses of
  * fstrcmp().
@@ -81,35 +79,31 @@
  *
  * This isn't thread safe.
  */
-
-static OFFSET_T *buffer;
+static ssize_t *buffer;
 static size_t bufmax;
 
 
-int
-fwcscmpi(const wchar_t *wcs1, const wchar_t *wcs2)
+/*
+ * Count the elements that the two vectors have in common, including both
+ * copies, so that the result is size1 + size2 if they are identical.
+ * Return 0 on success, or -1 if there is not enough memory.
+ *
+ * The result of a comparison is
+ *
+ *     ((number of elements in common) / (average length of the vectors)).
+ *
+ * This is admittedly biased towards finding that the vectors are
+ * similar, however it does produce meaningful results.
+ */
+static int
+count_common(const void *data1, size_t size1, const void *data2, size_t size2,
+    size_t *common)
 {
     struct context  ctxt;
     size_t          i;
     size_t          fdiag_len;
-    size_t          size1;
-    size_t          size2;
-    size_t          numerator;
-    size_t          denominator;
 
-    /*
-     * set the info for each string.
-     */
-    ctxt.xvec = wcs1;
-    ctxt.yvec = wcs2;
-
-    /*
-     * short-circuit obvious comparisons
-     */
-    size1 = wcslen(wcs1);
-    size2 = wcslen(wcs2);
-    if (size1 == 0 && size2 == 0)
-        return FSTRCMPI_IDENTICAL;
+    *common = 0;
     if (size1 == 0 || size2 == 0)
         return 0;
 
@@ -137,13 +131,12 @@ fwcscmpi(const wchar_t *wcs1, const wchar_t *wcs2)
          * Calling realloc() would be a waste: buffer's contents do not
          * need to be preserved.
          */
-        if (buffer != NULL)
-            free(buffer);
-        buffer = (OFFSET_T *)fstrcmp_nmalloc(bufmax, 2 * sizeof(OFFSET_T));
+        free(buffer);
+        buffer = fstrcmp_nmalloc(bufmax, 2 * sizeof(*buffer));
         if (!buffer)
         {
             bufmax = 0;
-            return FSTRCMP_ERROR;
+            return -1;
         }
     }
     ctxt.fdiag = buffer + size2 + 1;
@@ -152,19 +145,10 @@ fwcscmpi(const wchar_t *wcs1, const wchar_t *wcs2)
     /*
      * Now do the main comparison algorithm
      */
-    ctxt.xvec_edit_count = 0;
-    ctxt.yvec_edit_count = 0;
+    ctxt.xvec = data1;
+    ctxt.yvec = data2;
+    ctxt.edit_count = 0;
     compareseq(0, size1, 0, size2, 0, &ctxt);
-
-    /*
-     * The result is
-     *
-     *     ((number of chars in common) / (average length of the strings)).
-     *
-     * This is admittedly biased towards finding that the strings are
-     * similar, however it does produce meaningful results.
-     */
-    numerator = size1 + size2 - ctxt.yvec_edit_count - ctxt.xvec_edit_count;
-    denominator = size1 + size2;
-    return ((FSTRCMPI_IDENTICAL * numerator + denominator / 2) / denominator);
+    *common = size1 + size2 - ctxt.edit_count;
+    return 0;
 }

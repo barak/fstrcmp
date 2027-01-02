@@ -10,14 +10,12 @@ pkgconfig_DATA = libdir/pkgconfig/fstrcmp.pc
 
 lib_libfstrcmp_la_LDFLAGS = -version-info 6:1:6
 lib_libfstrcmp_la_SOURCES = \
-	lib/diffseq.h lib/downcase.c lib/downcase.h lib/fmemcmp.c \
-	lib/fmemcmpi.c lib/fstrcasecmp.c lib/fstrcasecmpi.c lib/fstrcmp.c \
+	lib/common.h lib/diffseq.h lib/downcase.c lib/downcase.h \
+	lib/fmemcmp.c lib/fstrcasecmp.c lib/fstrcasecmpi.c lib/fstrcmp.c \
 	lib/fstrcmpi.c lib/fstrcoll.c lib/fstrcolli.c lib/fwcscmp.c \
-	lib/fwcscmpi.c lib/mbs_to_wcs.c \
-	lib/mbs_to_wcs.h lib/minmax.h lib/nmalloc.c lib/nmalloc.h \
-	lib/program_name.c lib/program_name.h \
-	lib/version.c lib/version.h lib/version_print.c \
-	lib/version_print.h
+	lib/mbs_to_wcs.c lib/mbs_to_wcs.h lib/minmax.h lib/nmalloc.c \
+	lib/nmalloc.h lib/program_name.c lib/program_name.h lib/version.c \
+	lib/version.h lib/version_print.c lib/version_print.h
 
 # The command
 
